@@ -194,7 +194,7 @@ int lan_send_init(void) {
 	int port = (bc_hostport[node] > 0 ? bc_hostport[node] : lan_port);
 	bc_address[node].sin_port = htons(port);
 
-	TLF_LOG_INFO("LAN: open socket: to %d.%d.%d.%d:%d\n",
+	TLF_LOG_INFO("LAN: open socket: to %d.%d.%d.%d:%d",
 		     (ntohl(bc_address[node].sin_addr.s_addr) & 0xff000000) >> 24,
 		     (ntohl(bc_address[node].sin_addr.s_addr) & 0x00ff0000) >> 16,
 		     (ntohl(bc_address[node].sin_addr.s_addr) & 0x0000ff00) >> 8,
