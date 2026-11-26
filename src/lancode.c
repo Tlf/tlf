@@ -36,7 +36,6 @@
 #include "globalvars.h"
 #include "lancode.h"
 #include "tlf.h"
-//#include "tlf_curses.h"
 
 #include "cluster.h"
 #include "log_to_disk.h"
@@ -46,7 +45,6 @@
 #include "qtcvars.h"
 
 
-static int lan_socket_descriptor;
 //--------------------------------------
 int bc_socket_descriptor[MAXNODES];
 ssize_t bc_sendto_rc;
@@ -69,15 +67,16 @@ int lan_mutex = 0;
 int send_packets[MAXNODES];
 int recv_error;
 int recv_packets;
-char talkarray[5][62];
+char talkarray[TALK_LINES][TALK_LINE_LENGTH + 1];
 freq_t node_frequencies[MAXNODES];
 int highqsonr;
 bool landebug = false;
 bool time_master;
-char thisnode = 'A'; 		/*  start with 'A' if not defined in
-				    logcfg.dat */
+char thisnode = 'A'; 	/*  start with 'A' if not defined in logcfg.dat */
 
 //---------------------end lan globals --------------
+
+static int lan_socket_descriptor;
 
 int lan_recv_init(void) {
     int lan_bind_rc;
@@ -329,20 +328,22 @@ void send_lan_message(int opcode, const char *message) {
 /* ----------------- send talk message ----------*/
 void talk(void) {
 
-    char talkline[61] = "";
+    const int input_length = TALK_LINE_LENGTH - 2;  // leave room for the 2-char prefix
+    char talkline[input_length + 1];
 
     clear_line(LINES - 1);
     mvaddstr(LINES - 1, 0, "T>");
     refreshp();
     echo();
-    getnstr(talkline, 60);
+    getnstr(talkline, input_length);
     noecho();
 
-    strcat(talkline, "\n");
+    g_strstrip(talkline);
 
-    send_lan_message(TLFMSG, talkline);
+    if (talkline[0] != 0) {     // send only if non-empty
+	send_lan_message(TLFMSG, talkline);
+    }
 
-    talkline[0] = '\0';
     attron(COLOR_PAIR(C_HEADER));
     clear_line(LINES - 1);
     refreshp();
@@ -481,14 +482,15 @@ void receive_lan() {
 	    break;
 
 	case TLFMSG:
-	    for (int t = 0; t < 4; t++)
+	    const int last_line = TALK_LINES - 1;
+	    for (int t = 0; t < last_line; t++)
 		strcpy(talkarray[t], talkarray[t + 1]);
 
-	    talkarray[4][0] = lan_message[0];
-	    talkarray[4][1] = ':';
-	    talkarray[4][2] = '\0';
-	    g_strlcat(talkarray[4], payload, sizeof(talkarray[4]));
-	    TLF_SHOW_INFO(" MSG from %s", talkarray[4]);
+	    talkarray[last_line][0] = other_node;
+	    talkarray[last_line][1] = ':';
+	    talkarray[last_line][2] = '\0';
+	    g_strlcat(talkarray[last_line], payload, sizeof(talkarray[last_line]));
+	    TLF_SHOW_INFO(" MSG from %s", talkarray[last_line]);
 	    break;
 
 	case FREQMSG:

@@ -58,7 +58,7 @@
  * 'DX de TLF-B:        21.435  K3NBD                                     1041Z'
  *	followed by \n\n
  * TLFMSG
- * 	Max 60 characters text (see talk()) followed by \n
+ * 	Max 59 characters text (see talk()) followed by \n
  * FREQMSG
  *	7 characters actual QRG in kHz with one decimal,
  *	left padded with spaces if with TRXcontrol
@@ -83,9 +83,12 @@
 
 #include <hamlib/rig.h>
 
+#define TALK_LINES          5
+#define TALK_LINE_LENGTH    61  // on-screen length (2-char prefix + the actual message)
+
 extern char bc_hostaddress[MAXNODES][16];
 extern int bc_hostport[MAXNODES];
-extern char talkarray[5][62];
+extern char talkarray[TALK_LINES][TALK_LINE_LENGTH + 1];
 extern char thisnode;
 extern int recv_error;
 extern freq_t node_frequencies[MAXNODES];
