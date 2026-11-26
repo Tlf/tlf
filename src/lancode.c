@@ -328,7 +328,8 @@ void send_lan_message(int opcode, const char *message) {
 /* ----------------- send talk message ----------*/
 void talk(void) {
 
-    const int input_length = TALK_LINE_LENGTH - 2;  // leave room for the 2-char prefix
+    // leave room for the 2-char prefix
+    const int input_length = TALK_LINE_LENGTH - 2;
     char talkline[input_length + 1];
 
     clear_line(LINES - 1);
