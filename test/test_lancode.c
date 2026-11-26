@@ -92,3 +92,14 @@ void test_send_freq_10_notrx(void **state) {
     assert_non_null(sendto_last_message);
     assert_string_equal(sendto_last_message, "A5   10.0\n");
 }
+
+void test_send_talk(void **state) {
+
+    wgetnstr_input = " some message  ";
+    talk();
+    wgetnstr_input = NULL;
+
+    assert_int_equal(sendto_call_count, 1);
+    assert_non_null(sendto_last_message);
+    assert_string_equal(sendto_last_message, "A4 some message  \n");
+}

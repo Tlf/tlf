@@ -12,6 +12,7 @@ LIBS = @LIBM_LIB@ @PTHREAD_LIBS@ @GLIB_LIBS@ @HAMLIB_LIBS@ \
         -Wl,-wrap=key_poll \
         -Wl,-wrap=sendto \
         -Wl,-wrap=wgetch \
+        -Wl,-wrap=wgetnstr \
         -Wl,-wrap=refreshp
 
 noinst_HEADERS = \
