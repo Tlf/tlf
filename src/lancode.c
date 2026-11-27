@@ -405,13 +405,8 @@ static int lantimesync = 0;
 void receive_lan() {
     char *prmessage;
     int n;
-    char *lan_message;
 
-    if (!lan_active) {
-	return;
-    }
-
-    lan_message = lan_recv();
+    char *lan_message = lan_recv();
     if (lan_message == NULL) {
 	return;
     }
