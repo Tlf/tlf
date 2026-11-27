@@ -436,7 +436,8 @@ void receive_lan() {
 	g_free(lan_message);
 	return;
     }
-    if (other_node < 'A' && other_node >= 'A' + MAXNODES) { // sanity check
+    if (other_node < 'A' || other_node >= 'A' + MAXNODES) { // sanity check
+	TLF_SHOW_WARN("Warning: Message from invalid node ID. Check configuration.");
 	g_free(lan_message);
 	return;
     }
