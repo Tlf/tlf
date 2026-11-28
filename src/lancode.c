@@ -46,7 +46,6 @@
 
 
 //--------------------------------------
-int bc_socket_descriptor[MAXNODES];
 bool cl_send_inhibit = false;
 struct sockaddr_in bc_address[MAXNODES];
 /* host names and UDP ports to send notifications to */
@@ -62,7 +61,7 @@ int lan_port;
 bool lan_active = false;
 int send_error[MAXNODES];
 int send_error_limit[MAXNODES];
-int lan_mutex = 0;
+int lan_mutex = 0;  //LFIXME
 int send_packets[MAXNODES];
 int recv_error;
 int recv_packets;
@@ -75,7 +74,8 @@ char thisnode = 'A'; 	/*  start with 'A' if not defined in logcfg.dat */
 
 //---------------------end lan globals --------------
 
-static int lan_socket_descriptor;
+static int lan_socket_descriptor;   // receiving (incoming) LAN socket
+static int bc_socket_descriptor;    // broadcast (outgoing) LAN socket
 
 int lan_recv_init(void) {
     int lan_bind_rc;
@@ -170,6 +170,13 @@ int lan_send_init(void) {
     if (!lan_active)
 	return 0;
 
+    bc_socket_descriptor = socket(AF_INET, SOCK_DGRAM, 0);
+
+    if (bc_socket_descriptor == -1) {
+	TLF_LOG_ERR("%s\n", "LAN: socket call failed");
+	return -1;
+    }
+
     for (int node = 0; node < nodes; node++) {
 	if (*bc_hostaddress[node] == 0) {
 	    continue;
@@ -199,30 +206,19 @@ int lan_send_init(void) {
 		     (ntohl(bc_address[node].sin_addr.s_addr) & 0x000000ff) >> 0,
 		     ntohs(bc_address[node].sin_port));
 
-	bc_socket_descriptor[node] = socket(AF_INET, SOCK_DGRAM, 0);
-
-	if (bc_socket_descriptor[node] == -1) {
-	    TLF_LOG_ERR("%s\n", "LAN: socket call failed");
-	    return -1;
-	}
     }
 
     return 0;
 }
 
 int lan_send_close(void) {
-    int bc_close_rc;
-
     if (!lan_active)
 	return 0;
 
-    for (int node = 0; node < nodes; node++) {
-
-	bc_close_rc = close(bc_socket_descriptor[node]);
-	if (bc_close_rc == -1) {
-	    TLF_LOG_ERR("%s\n", "LAN: close call failed");
-	    return -1;
-	}
+    int bc_close_rc = close(bc_socket_descriptor);
+    if (bc_close_rc == -1) {
+	TLF_LOG_ERR("%s\n", "LAN: close call failed");
+	return -1;
     }
 
     return 0;
@@ -245,7 +241,7 @@ static int lan_send(char *lanbuffer) {
 	    continue;   // skip ourserlves
 	}
 
-	ssize_t bc_sendto_rc = sendto(bc_socket_descriptor[node],
+	ssize_t bc_sendto_rc = sendto(bc_socket_descriptor,
 				      lanbuffer, strlen(lanbuffer),
 				      0, (struct sockaddr *) &bc_address[node],
 				      sizeof(bc_address[node]));
