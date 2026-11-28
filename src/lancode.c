@@ -47,7 +47,6 @@
 
 //--------------------------------------
 int bc_socket_descriptor[MAXNODES];
-ssize_t bc_sendto_rc;
 bool cl_send_inhibit = false;
 struct sockaddr_in bc_address[MAXNODES];
 /* host names and UDP ports to send notifications to */
@@ -246,10 +245,10 @@ static int lan_send(char *lanbuffer) {
 	    continue;   // skip ourserlves
 	}
 
-	bc_sendto_rc = sendto(bc_socket_descriptor[node],
-			      lanbuffer, strlen(lanbuffer),
-			      0, (struct sockaddr *) &bc_address[node],
-			      sizeof(bc_address[node]));
+	ssize_t bc_sendto_rc = sendto(bc_socket_descriptor[node],
+				      lanbuffer, strlen(lanbuffer),
+				      0, (struct sockaddr *) &bc_address[node],
+				      sizeof(bc_address[node]));
 
 
 	if (bc_sendto_rc == -1) {
