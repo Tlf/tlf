@@ -117,12 +117,10 @@ int lan_recv_init(void) {
 }
 
 int lan_recv_close(void) {
-    int lan_close_rc;
-
     if (!lan_active)
 	return 0;
 
-    lan_close_rc = close(lan_socket_descriptor);
+    int lan_close_rc = close(lan_socket_descriptor);
     if (lan_close_rc == -1) {
 	TLF_LOG_ERR("%s\n", "LAN: close call failed");
 	return errno;
@@ -269,55 +267,40 @@ void send_lan_message(int opcode, const char *message) {
     sendbuffer[0] = thisnode;
     sendbuffer[1] = opcode;
     sendbuffer[2] = '\0';
-    strncat(sendbuffer, message, 98);
+
+    // leave a bit of space at the end
+    g_strlcat(sendbuffer, message, sizeof(sendbuffer) - 4);
+
     if (opcode == CLUSTERMSG) {
-	if (!cl_send_inhibit) {
-	    strcat(sendbuffer, "\n");
-	    lan_send(sendbuffer);
+	if (cl_send_inhibit) {
+	    return;
 	}
-    }
-
-    if (opcode == LOGENTRY) {
 	strcat(sendbuffer, "\n");
-	lan_send(sendbuffer);
-    }
-
-    if (opcode == TLFSPOT) {
+    } else if (opcode == LOGENTRY) {
+	strcat(sendbuffer, "\n");
+    } else if (opcode == TLFSPOT) {
 	sendbuffer[82] = '\0';
-	lan_send(sendbuffer);
-    }
-    if (opcode == TLFMSG) {
+    } else if (opcode == TLFMSG) {
 	sendbuffer[82] = '\0';
-	lan_send(sendbuffer);
-    }
-    if (opcode == FREQMSG) {
+    } else if (opcode == FREQMSG) {
 	strcat(sendbuffer, "\n");
-	lan_send(sendbuffer);
-    }
-    if (opcode == INCQSONUM) {
+    } else if (opcode == INCQSONUM) {
 	strcat(sendbuffer, "\n");
-	lan_send(sendbuffer);
-    }
-    if (opcode == TIMESYNC) {
+    } else if (opcode == TIMESYNC) {
 	sendbuffer[14] = '\0';
-	lan_send(sendbuffer);
-    }
-    if (opcode == QTCRENTRY) {
+    } else if (opcode == QTCRENTRY) {
 	strcat(sendbuffer, "\n");
 	sendbuffer[94] = '\0';
-	lan_send(sendbuffer);
-    }
-    if (opcode == QTCSENTRY) {
+    } else if (opcode == QTCSENTRY) {
 	strcat(sendbuffer, "\n");
 	sendbuffer[100] = '\0';
-	lan_send(sendbuffer);
-    }
-    if (opcode == QTCFLAG) {
+    } else if (opcode == QTCFLAG) {
 	strcat(sendbuffer, "\n");
-	lan_send(sendbuffer);
+    } else {
+	return;     // invalid opcode
     }
 
-    return;
+    lan_send(sendbuffer);
 }
 
 /* ----------------- send talk message ----------*/
