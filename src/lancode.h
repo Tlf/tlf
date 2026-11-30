@@ -57,7 +57,7 @@
  *	e.g.
  * 'DX de TLF-B:     21435.000  K3NBD                                     1041Z'
  * TLFMSG
- * 	Max 59 characters text (see talk()) followed by \n
+ * 	Max 59 characters text (see talk()).
  * FREQMSG
  *	7 characters actual QRG in kHz with one decimal,
  *	left padded with spaces if with TRXcontrol
