@@ -53,10 +53,9 @@
  *	max 78 characters from DX-cluster,
  *	followed by \n
  * TLFSPOT
- *	77 characters self formatted cluster message,
+ *	75 characters self formatted cluster message,
  *	e.g.
- * 'DX de TLF-B:        21.435  K3NBD                                     1041Z'
- *	followed by \n\n
+ * 'DX de TLF-B:     21435.000  K3NBD                                     1041Z'
  * TLFMSG
  * 	Max 59 characters text (see talk()) followed by \n
  * FREQMSG
