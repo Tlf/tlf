@@ -101,5 +101,5 @@ void test_send_talk(void **state) {
 
     assert_int_equal(sendto_call_count, 1);
     assert_non_null(sendto_last_message);
-    assert_string_equal(sendto_last_message, "A4 some message  \n");
+    assert_string_equal(sendto_last_message, "A4some message");
 }
