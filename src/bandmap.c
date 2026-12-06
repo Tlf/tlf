@@ -26,6 +26,7 @@
 #include <math.h>
 #include <errno.h>
 
+#include "addcall.h"
 #include "bandmap.h"
 #include "clusterinfo.h"
 #include "qtcutil.h"
@@ -487,6 +488,11 @@ bool bm_ismulti(spot *data) {
 
     if (data == NULL || data->cqzone <= 0 || data->ctynr <= 0) {
 	return false;   // no data
+    }
+
+    /* countries/continents excluded by EXCLUDE_MULTILIST are never multis */
+    if (check_veto(data->ctynr)) {
+	return false;
     }
 
     if (contest->is_multi) {
