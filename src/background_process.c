@@ -82,7 +82,7 @@ void *background_process(void *ptr) {
 
 	usleep(10000);
 
-	receive_packet();
+	handle_packet();
 
 	if (trxmode == DIGIMODE && digikeyer != NO_KEYER)
 	    rx_rtty();

@@ -172,7 +172,7 @@ static void store_spot(const char *s) {
 
 //
 // process a line from cluster
-// (called from receive_packet() in background thread)
+// (called from handle_packet() in background thread)
 //
 static void process_cluster_record(const char *record) {
 
@@ -210,7 +210,7 @@ static void process_cluster_record(const char *record) {
 // process all available records from rx_queue
 // (called from background thread)
 //
-void receive_packet(void) {
+void handle_packet(void) {
     if (rx_queue == NULL) {
 	return;
     }
