@@ -61,7 +61,6 @@ int lan_port;
 bool lan_active = false;
 int send_error[MAXNODES];
 int send_error_limit[MAXNODES];
-int lan_mutex = 0;  //LFIXME
 int send_packets[MAXNODES];
 int recv_error;
 int recv_packets;

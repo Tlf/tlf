@@ -46,6 +46,7 @@
 #include "cleanup.h"
 
 pthread_mutex_t disk_mutex = PTHREAD_MUTEX_INITIALIZER;
+int lan_mutex = 0;
 
 /* restart band timer if in wpx and qso on new band */
 void restart_band_timer(void) {
