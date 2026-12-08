@@ -424,7 +424,7 @@ void receive_lan() {
 
 	    cl_send_inhibit = true;	// this node does not send cluster info
 
-	    prmessage = g_strndup(payload, 80); //LFIXME: needed?
+	    prmessage = g_strndup(payload, 80); // limit length
 	    if (strstr(prmessage, my.call) != NULL) {	// alert for cluster messages
 		TLF_SHOW_INFO(prmessage);
 	    }
@@ -434,7 +434,7 @@ void receive_lan() {
 	    break;
 
 	case TLFSPOT:
-	    prmessage = g_strndup(payload, 80); //LFIXME: needed?
+	    prmessage = g_strndup(payload, 80); // limit length
 	    add_other_text(prmessage);
 	    g_free(prmessage);
 	    break;
