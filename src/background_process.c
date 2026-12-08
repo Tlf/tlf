@@ -104,7 +104,7 @@ void *background_process(void *ptr) {
 
 	cqww_simulator();
 
-	receive_lan();
+	handle_lan();
 
 	gettxinfo();		/* get freq info from TRX */
     }

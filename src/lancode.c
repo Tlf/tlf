@@ -363,7 +363,7 @@ void send_time(void) {
 
 static int lantimesync = 0;
 
-void receive_lan() {
+void handle_lan() {
     char *prmessage;
     int n;
 
