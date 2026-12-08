@@ -116,8 +116,7 @@ void log_to_disk(const char *logline) {
 	}
 
 	if (cqwwm2) {	    /* mark as coming from other station */
-//LFIXME	    if (lan_message[0] != thisnode)
-//		lan_logline[79] = '*';
+	    lan_logline[79] = '*';
 	}
 
 	total = total + score2(lan_logline);
