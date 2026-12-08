@@ -34,6 +34,8 @@ typedef int (*int_func_t)(void);
 extern int_func_t key_poll_func;
 extern int_func_t getch_func;
 
+extern char *wgetnstr_input;
+
 // the real functions
 extern int __real_key_poll();
 

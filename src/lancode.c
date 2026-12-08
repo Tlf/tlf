@@ -36,14 +36,16 @@
 #include "globalvars.h"
 #include "lancode.h"
 #include "tlf.h"
-#include "tlf_curses.h"
+
+#include "cluster.h"
+#include "log_to_disk.h"
+#include "qsonr_to_str.h"
+#include "qtc_log.h"
+#include "qtcutil.h"
+#include "qtcvars.h"
 
 
-int lan_socket_descriptor;
-char lan_message[256];
 //--------------------------------------
-int bc_socket_descriptor[MAXNODES];
-ssize_t bc_sendto_rc;
 bool cl_send_inhibit = false;
 struct sockaddr_in bc_address[MAXNODES];
 /* host names and UDP ports to send notifications to */
@@ -59,19 +61,20 @@ int lan_port;
 bool lan_active = false;
 int send_error[MAXNODES];
 int send_error_limit[MAXNODES];
-int lan_mutex = 0;
 int send_packets[MAXNODES];
 int recv_error;
 int recv_packets;
-char talkarray[5][62];
+char talkarray[TALK_LINES][TALK_LINE_LENGTH + 1];
 freq_t node_frequencies[MAXNODES];
 int highqsonr;
 bool landebug = false;
 bool time_master;
-char thisnode = 'A'; 		/*  start with 'A' if not defined in
-				    logcfg.dat */
+char thisnode = 'A'; 	/*  start with 'A' if not defined in logcfg.dat */
 
 //---------------------end lan globals --------------
+
+static int lan_socket_descriptor;   // receiving (incoming) LAN socket
+static int bc_socket_descriptor;    // broadcast (outgoing) LAN socket
 
 int lan_recv_init(void) {
     int lan_bind_rc;
@@ -113,12 +116,10 @@ int lan_recv_init(void) {
 }
 
 int lan_recv_close(void) {
-    int lan_close_rc;
-
     if (!lan_active)
 	return 0;
 
-    lan_close_rc = close(lan_socket_descriptor);
+    int lan_close_rc = close(lan_socket_descriptor);
     if (lan_close_rc == -1) {
 	TLF_LOG_ERR("%s\n", "LAN: close call failed");
 	return errno;
@@ -127,38 +128,35 @@ int lan_recv_close(void) {
     return 0;
 }
 
-int lan_recv(void) {
+//
+// return: the message, NULL if no message was received; to be g_free()'d by the caller
+//
+static char *lan_recv() {
     ssize_t lan_recv_rc;
     struct sockaddr_in lan_sin;
     unsigned int lan_sin_len = sizeof(lan_sin);
-    char lan_recv_message[256];
+    char buffer[256];
 
     if (!lan_active)
-	return 0;
+	return NULL;
 
-    lan_recv_message[0] = '\0';
-
-    lan_recv_rc =
-	recvfrom(lan_socket_descriptor, lan_recv_message,
-		 sizeof(lan_recv_message), 0, (struct sockaddr *) &lan_sin,
-		 &lan_sin_len);
+    lan_recv_rc = recvfrom(lan_socket_descriptor, buffer, sizeof(buffer),
+			   0, (struct sockaddr *) &lan_sin, &lan_sin_len);
 
     if (lan_recv_rc == -1 && errno != EAGAIN) {
 	recv_error++;
-	return errno;
+	return NULL;
     }
 
     errno = 0;			/* clear the error */
 
-    if (lan_recv_rc >= 2 && lan_recv_message[1] == CLUSTERMSG)
-	cl_send_inhibit = true;	// this node does not send cluster info
+    if (lan_recv_rc < 0) {
+	return NULL;
+    }
 
-    if (lan_recv_rc > 0)
-	recv_packets++;
+    recv_packets++;
 
-    strcpy(lan_message, lan_recv_message);
-
-    return 0;
+    return g_strndup(buffer, lan_recv_rc);
 }
 
 // ----------------send routines --------------------------
@@ -168,6 +166,13 @@ int lan_send_init(void) {
 
     if (!lan_active)
 	return 0;
+
+    bc_socket_descriptor = socket(AF_INET, SOCK_DGRAM, 0);
+
+    if (bc_socket_descriptor == -1) {
+	TLF_LOG_ERR("%s\n", "LAN: socket call failed");
+	return -1;
+    }
 
     for (int node = 0; node < nodes; node++) {
 	if (*bc_hostaddress[node] == 0) {
@@ -191,37 +196,26 @@ int lan_send_init(void) {
 	int port = (bc_hostport[node] > 0 ? bc_hostport[node] : lan_port);
 	bc_address[node].sin_port = htons(port);
 
-	TLF_LOG_INFO("LAN: open socket: to %d.%d.%d.%d:%d\n",
+	TLF_LOG_INFO("LAN: open socket: to %d.%d.%d.%d:%d",
 		     (ntohl(bc_address[node].sin_addr.s_addr) & 0xff000000) >> 24,
 		     (ntohl(bc_address[node].sin_addr.s_addr) & 0x00ff0000) >> 16,
 		     (ntohl(bc_address[node].sin_addr.s_addr) & 0x0000ff00) >> 8,
 		     (ntohl(bc_address[node].sin_addr.s_addr) & 0x000000ff) >> 0,
 		     ntohs(bc_address[node].sin_port));
 
-	bc_socket_descriptor[node] = socket(AF_INET, SOCK_DGRAM, 0);
-
-	if (bc_socket_descriptor[node] == -1) {
-	    TLF_LOG_ERR("%s\n", "LAN: socket call failed");
-	    return -1;
-	}
     }
 
     return 0;
 }
 
 int lan_send_close(void) {
-    int bc_close_rc;
-
     if (!lan_active)
 	return 0;
 
-    for (int node = 0; node < nodes; node++) {
-
-	bc_close_rc = close(bc_socket_descriptor[node]);
-	if (bc_close_rc == -1) {
-	    TLF_LOG_ERR("%s\n", "LAN: close call failed");
-	    return -1;
-	}
+    int bc_close_rc = close(bc_socket_descriptor);
+    if (bc_close_rc == -1) {
+	TLF_LOG_ERR("%s\n", "LAN: close call failed");
+	return -1;
     }
 
     return 0;
@@ -244,10 +238,10 @@ static int lan_send(char *lanbuffer) {
 	    continue;   // skip ourserlves
 	}
 
-	bc_sendto_rc = sendto(bc_socket_descriptor[node],
-			      lanbuffer, strlen(lanbuffer),
-			      0, (struct sockaddr *) &bc_address[node],
-			      sizeof(bc_address[node]));
+	ssize_t bc_sendto_rc = sendto(bc_socket_descriptor,
+				      lanbuffer, strlen(lanbuffer),
+				      0, (struct sockaddr *) &bc_address[node],
+				      sizeof(bc_address[node]));
 
 
 	if (bc_sendto_rc == -1) {
@@ -272,74 +266,62 @@ void send_lan_message(int opcode, const char *message) {
     sendbuffer[0] = thisnode;
     sendbuffer[1] = opcode;
     sendbuffer[2] = '\0';
-    strncat(sendbuffer, message, 98);
+
+    // leave a bit of space at the end
+    g_strlcat(sendbuffer, message, sizeof(sendbuffer) - 4);
+
     if (opcode == CLUSTERMSG) {
-	if (!cl_send_inhibit) {
-	    strcat(sendbuffer, "\n");
-	    lan_send(sendbuffer);
+	if (cl_send_inhibit) {
+	    return;
 	}
-    }
-
-    if (opcode == LOGENTRY) {
 	strcat(sendbuffer, "\n");
-	lan_send(sendbuffer);
-    }
-
-    if (opcode == TLFSPOT) {
+    } else if (opcode == LOGENTRY) {
+	strcat(sendbuffer, "\n");
+    } else if (opcode == TLFSPOT) {
 	sendbuffer[82] = '\0';
-	lan_send(sendbuffer);
-    }
-    if (opcode == TLFMSG) {
+    } else if (opcode == TLFMSG) {
 	sendbuffer[82] = '\0';
-	lan_send(sendbuffer);
-    }
-    if (opcode == FREQMSG) {
+    } else if (opcode == FREQMSG) {
 	strcat(sendbuffer, "\n");
-	lan_send(sendbuffer);
-    }
-    if (opcode == INCQSONUM) {
+    } else if (opcode == INCQSONUM) {
 	strcat(sendbuffer, "\n");
-	lan_send(sendbuffer);
-    }
-    if (opcode == TIMESYNC) {
+    } else if (opcode == TIMESYNC) {
 	sendbuffer[14] = '\0';
-	lan_send(sendbuffer);
-    }
-    if (opcode == QTCRENTRY) {
+    } else if (opcode == QTCRENTRY) {
 	strcat(sendbuffer, "\n");
 	sendbuffer[94] = '\0';
-	lan_send(sendbuffer);
-    }
-    if (opcode == QTCSENTRY) {
+    } else if (opcode == QTCSENTRY) {
 	strcat(sendbuffer, "\n");
 	sendbuffer[100] = '\0';
-	lan_send(sendbuffer);
-    }
-    if (opcode == QTCFLAG) {
+    } else if (opcode == QTCFLAG) {
 	strcat(sendbuffer, "\n");
-	lan_send(sendbuffer);
+    } else {
+	return;     // invalid opcode
     }
 
-    return;
+    lan_send(sendbuffer);
 }
 
 /* ----------------- send talk message ----------*/
 void talk(void) {
 
-    char talkline[61] = "";
+    // leave room for the 2-char prefix
+    const int input_length = TALK_LINE_LENGTH - 2;
+    char talkline[input_length + 1];
 
     clear_line(LINES - 1);
     mvaddstr(LINES - 1, 0, "T>");
     refreshp();
     echo();
-    getnstr(talkline, 60);
+    getnstr(talkline, input_length);
     noecho();
 
-    strcat(talkline, "\n");
+    g_strstrip(talkline);
 
-    send_lan_message(TLFMSG, talkline);
+    if (talkline[0] != 0) {     // send only if non-empty
+	send_lan_message(TLFMSG, talkline);
+    }
 
-    talkline[0] = '\0';
     attron(COLOR_PAIR(C_HEADER));
     clear_line(LINES - 1);
     refreshp();
@@ -374,4 +356,133 @@ void send_time(void) {
 
     sprintf(timebuffer, "%ld ", now);
     send_lan_message(TIMESYNC, timebuffer);
+}
+
+
+/* --------- receive and process a message from lan ------*/
+
+static int lantimesync = 0;
+
+void handle_lan() {
+    char *prmessage;
+    int n;
+
+    char *lan_message = lan_recv();
+    if (lan_message == NULL) {
+	return;
+    }
+
+    g_strchomp(lan_message);
+
+    if (strlen(lan_message) <= 2) {     // too short
+	g_free(lan_message);
+	return;
+    }
+
+    if (landebug) {
+	TLF_LOG_DEBUG("LAN: %s", lan_message);
+    }
+
+    char other_node = lan_message[0];
+    char message_type = lan_message[1];
+    char *payload = lan_message + 2;
+
+    if (other_node == thisnode) {
+	TLF_SHOW_WARN("Warning: NODE ID CONFLICT ?! You should use another ID! ");
+	g_free(lan_message);
+	return;
+    }
+    if (other_node < 'A' || other_node >= 'A' + MAXNODES) { // sanity check
+	TLF_SHOW_WARN("Warning: Message from invalid node ID. Check configuration.");
+	g_free(lan_message);
+	return;
+    }
+
+    switch (message_type) {
+
+	case LOGENTRY:
+
+	    log_to_disk(payload);
+	    break;
+
+	case QTCRENTRY:
+
+	    store_qtc(payload, RECV, QTC_RECV_LOG);
+	    break;
+
+	case QTCSENTRY:
+
+	    store_qtc(payload, SEND, QTC_SENT_LOG);
+	    break;
+
+	case QTCFLAG:
+
+	    parse_qtc_flagline(payload);
+	    break;
+
+	case CLUSTERMSG:
+
+	    cl_send_inhibit = true;	// this node does not send cluster info
+
+	    prmessage = g_strndup(payload, 80); // limit length
+	    if (strstr(prmessage, my.call) != NULL) {	// alert for cluster messages
+		TLF_SHOW_INFO(prmessage);
+	    }
+
+	    add_other_text(prmessage);
+	    g_free(prmessage);
+	    break;
+
+	case TLFSPOT:
+	    prmessage = g_strndup(payload, 80); // limit length
+	    add_other_text(prmessage);
+	    g_free(prmessage);
+	    break;
+
+	case TLFMSG:
+	    const int last_line = TALK_LINES - 1;
+	    for (int t = 0; t < last_line; t++)
+		strcpy(talkarray[t], talkarray[t + 1]);
+
+	    talkarray[last_line][0] = other_node;
+	    talkarray[last_line][1] = ':';
+	    talkarray[last_line][2] = '\0';
+	    g_strlcat(talkarray[last_line], payload, sizeof(talkarray[last_line]));
+	    TLF_SHOW_INFO(" MSG from %s", talkarray[last_line]);
+	    break;
+
+	case FREQMSG:
+	    int index = other_node - 'A';
+	    node_frequencies[index] = atof(payload) * 1000.0;
+	    break;
+
+	case INCQSONUM:
+
+	    n = atoi(payload);
+
+	    if (highqsonr < n)
+		highqsonr = n;
+
+	    if ((qsonum <= n) && (n > 0)) {
+		qsonum = highqsonr + 1;
+		qsonr_to_str(qsonrstr, qsonum);
+	    }
+	    break;
+
+	case TIMESYNC:
+	    time_t lantime = atoi(payload);
+
+	    time_t delta = lantime - (get_time() - timecorr);
+
+	    if (lantimesync == 1) {
+		timecorr = (4 * timecorr + delta) / 5;
+	    } else {
+		timecorr = delta;
+		lantimesync = 1;
+	    }
+
+	    break;
+    }
+
+    g_free(lan_message);
 }

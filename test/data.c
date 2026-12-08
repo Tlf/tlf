@@ -129,7 +129,6 @@ char multsfile[80] = "";	/* name of file with a list of allowed
 				   multipliers */
 char exchange_list[40] = "";
 int timeoffset = 0;
-int multi = 0;			/* 0 = SO , 1 = MOST, 2 = MM */
 int trxmode = CWMODE;
 /* RIG_MODE_NONE in hamlib/rig.h, but if hamlib not compiled, then no dependency */
 rmode_t rigmode = 0;
@@ -403,9 +402,6 @@ int nr_multis = 0;      	/**< number of multis in multis[] */
 
 int unique_call_multi = MULT_NONE;  /* do we count calls as multiplier */
 int generic_mult = MULT_NONE;
-
-//////////////////
-char lan_logline[256];	    // defined in log_to_disk.c
 
 //////////////////
 
