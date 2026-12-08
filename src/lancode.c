@@ -403,7 +403,7 @@ void receive_lan() {
 
 	case LOGENTRY:
 
-	    log_to_disk(true);
+	    log_to_disk(payload);
 	    break;
 
 	case QTCRENTRY:

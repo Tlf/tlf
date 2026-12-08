@@ -47,9 +47,6 @@
 
 pthread_mutex_t disk_mutex = PTHREAD_MUTEX_INITIALIZER;
 
-char lan_logline[LOGLINELEN + 1];
-
-
 /* restart band timer if in wpx and qso on new band */
 void restart_band_timer(void) {
     static int lastbandinx = 0;
@@ -66,9 +63,10 @@ void restart_band_timer(void) {
  * Logs one record to disk which may come from different sources
  * (direct from tlf or from other instance via LAN)
  *
- * \param from_lan true - Log lanmessage, false - normal message
+ * \param log line when called from LAN, else NULL (when logging a local QSO)
  */
-void log_to_disk(int from_lan) {
+void log_to_disk(const char *logline) {
+    bool from_lan = (logline != NULL);
 
     pthread_mutex_lock(&disk_mutex);
 
@@ -107,10 +105,15 @@ void log_to_disk(int from_lan) {
 
     } else {			/* qso from lan */
 
-	/* LOGENTRY contains max. 89 characters (node,command and logline */
-//LFIXME	g_strlcpy(lan_logline, lan_message + 2, LOGLINELEN);
-	char *fill = g_strnfill(LOGLINELEN - 1 - strlen(lan_logline), ' ');
-	g_strlcat(lan_logline, fill, LOGLINELEN); /* add spaces if no frequency data */
+	char lan_logline[LOGLINELEN + 1];
+
+	g_strlcpy(lan_logline, logline, sizeof(lan_logline));
+	/* pad line with spaces when no frequency data is available */
+	/* (padding to LOGLINELEN - 1 as store_qso() appends a newline) */
+	int padlen = LOGLINELEN - 1 - strlen(lan_logline);
+	if (padlen > 0) {
+	    g_strlcat(lan_logline, spaces(padlen), LOGLINELEN);
+	}
 
 	if (cqwwm2) {	    /* mark as coming from other station */
 //LFIXME	    if (lan_message[0] != thisnode)
@@ -125,7 +128,7 @@ void log_to_disk(int from_lan) {
 
 	g_free(tlogline);
 
-	addcall2();
+	addcall(qso);
 
 	store_qso(logfile, lan_logline);
 	g_ptr_array_add(qso_array, qso);

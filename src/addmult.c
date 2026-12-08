@@ -186,58 +186,6 @@ int check_mult(struct qso_t *qso) {
 
 /* -------------------------------------------------------------------*/
 
-void addmult_lan(void) {
-    int i;
-    int matching_len = 0, idx = -1;
-    char ssexchange[21];
-    char stripped_comment[21];
-    char multi_call[20];
-    bool check_only = false;//FIXME param
-    int mode = CWMODE;//FIXME use actual mode
-
-    new_mult = -1;
-
-    // --------------------------- arrlss ------------------------------------
-    if (CONTEST_IS(ARRL_SS)) {
-	g_strlcpy(ssexchange, lan_logline + 54, 21);
-
-	/* check all possible mults for match and remember the longest one */
-	for (i = 0; i < get_mult_count(); i++) {
-	    int len = get_matching_length(ssexchange, i);
-	    if (len > matching_len) {
-		matching_len = len;
-		idx = i;
-	    }
-	}
-
-	if (idx >= 0) {
-	    remember_multi(get_mult(idx), bandinx, mode, MULT_ONCE, check_only);
-	}
-    }
-
-    // --------------------wysiwyg----------------
-    if (wysiwyg_mult != MULT_NONE) {
-	g_strlcpy(stripped_comment, lan_logline + 54, 15);
-	g_strchomp(stripped_comment);
-
-	new_mult = remember_multi(stripped_comment, bandinx, mode, wysiwyg_mult,
-				  check_only);
-    }
-
-    /* -------------- unique call multi -------------- */
-    g_strlcpy(multi_call, lan_logline + 68, 10);
-    g_strchomp(multi_call);
-
-    if (unique_call_multi == MULT_ONCE) {
-	new_mult = remember_multi(multi_call, bandinx, mode, MULT_ONCE, check_only);
-    }
-
-    if (unique_call_multi == MULT_BAND) {
-	new_mult = remember_multi(multi_call, bandinx, mode, MULT_BAND, check_only);
-    }
-
-}
-
 /* lookup n-th position in list of possible mults and
  * return pointer to data structure */
 possible_mult_t *get_mult_base(int n) {

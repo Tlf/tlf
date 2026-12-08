@@ -404,9 +404,6 @@ int unique_call_multi = MULT_NONE;  /* do we count calls as multiplier */
 int generic_mult = MULT_NONE;
 
 //////////////////
-char lan_logline[256];	    // defined in log_to_disk.c
-
-//////////////////
 
 /* resend call option, can be 0 (do not use), 1 (partial), 2 (full) */
 int resend_call;
