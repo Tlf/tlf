@@ -426,7 +426,7 @@ void handle_lan() {
 
 	    prmessage = g_strndup(payload, 80); // limit length
 	    if (strstr(prmessage, my.call) != NULL) {	// alert for cluster messages
-		TLF_SHOW_INFO(prmessage);
+		TLF_SHOW_INFO("%s", prmessage);
 	    }
 
 	    add_other_text(prmessage);
