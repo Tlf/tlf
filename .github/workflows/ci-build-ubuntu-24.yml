@@ -1,4 +1,4 @@
-name: CI build for Ubuntu 22
+name: CI build for Ubuntu 24
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
 jobs:
   build:
 
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 3
     env:
       TERM: xterm
