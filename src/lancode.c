@@ -439,7 +439,7 @@ void handle_lan() {
 	    g_free(prmessage);
 	    break;
 
-	case TLFMSG:
+	case TLFMSG: {
 	    const int last_line = TALK_LINES - 1;
 	    for (int t = 0; t < last_line; t++)
 		strcpy(talkarray[t], talkarray[t + 1]);
@@ -450,11 +450,13 @@ void handle_lan() {
 	    g_strlcat(talkarray[last_line], payload, sizeof(talkarray[last_line]));
 	    TLF_SHOW_INFO(" MSG from %s", talkarray[last_line]);
 	    break;
+	}
 
-	case FREQMSG:
+	case FREQMSG: {
 	    int index = other_node - 'A';
 	    node_frequencies[index] = atof(payload) * 1000.0;
 	    break;
+	}
 
 	case INCQSONUM:
 
@@ -469,7 +471,7 @@ void handle_lan() {
 	    }
 	    break;
 
-	case TIMESYNC:
+	case TIMESYNC: {
 	    time_t lantime = atoi(payload);
 
 	    time_t delta = lantime - (get_time() - timecorr);
@@ -482,6 +484,7 @@ void handle_lan() {
 	    }
 
 	    break;
+	}
     }
 
     g_free(lan_message);
