@@ -40,4 +40,8 @@ char qtc_get_value(struct t_qtc_store_obj *qtc_obj);
 void parse_qtc_flagline(char *lineptr);
 int parse_qtc_flagstr(char *lineptr, char *callsign, char *flag);
 
+#define QTC_RY_TOKEN_SIZE 15
+
+int qtc_split_ry_line(const char *line, char tokens[3][QTC_RY_TOKEN_SIZE]);
+
 #endif /* end of include guard: QTCUTIL_H */
