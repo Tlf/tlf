@@ -215,3 +215,53 @@ void parse_qtc_flagline(char *lineptr) {
     }
     sprintf(msg, "%s;%c", callsign, flag[0]);
 }
+
+/*
+ * Split a received RTTY QTC line ("TIME CALL NR") into tokens[0..2].
+ *
+ * The parts are separated by any of "/;-: ". If there are more than three
+ * parts, the callsign is compound (e.g. AB/CD1EF/P): the parts between the
+ * first and the last are joined with '/' into tokens[1]. At most five parts
+ * are used, the rest of the line is ignored.
+ *
+ * Every token is cut to QTC_RY_TOKEN_SIZE - 1 characters, the line itself
+ * to 39 characters.
+ *
+ * Returns the index of the last token filled, -1 if the line has no tokens.
+ */
+int qtc_split_ry_line(const char *line, char tokens[3][QTC_RY_TOKEN_SIZE]) {
+    const char *sep = "/;-: ";
+    char lline[40];
+    char parts[5][QTC_RY_TOKEN_SIZE];
+    char *token, *saveptr;
+    int n = 0, i;
+
+    for (i = 0; i < 3; i++) {
+	tokens[i][0] = '\0';
+    }
+
+    g_strlcpy(lline, line, sizeof(lline));
+    token = strtok_r(lline, sep, &saveptr);
+    while (token != NULL && n < 5) {
+	g_strlcpy(parts[n], token, sizeof(parts[n]));
+	n++;
+	token = strtok_r(NULL, sep, &saveptr);
+    }
+
+    if (n <= 3) {
+	for (i = 0; i < n; i++) {
+	    g_strlcpy(tokens[i], parts[i], QTC_RY_TOKEN_SIZE);
+	}
+	return n - 1;
+    }
+
+    g_strlcpy(tokens[0], parts[0], QTC_RY_TOKEN_SIZE);
+    g_strlcpy(tokens[1], parts[1], QTC_RY_TOKEN_SIZE);
+    for (i = 2; i < n - 1; i++) {
+	g_strlcat(tokens[1], "/", QTC_RY_TOKEN_SIZE);
+	g_strlcat(tokens[1], parts[i], QTC_RY_TOKEN_SIZE);
+    }
+    g_strlcpy(tokens[2], parts[n - 1], QTC_RY_TOKEN_SIZE);
+
+    return 2;
+}

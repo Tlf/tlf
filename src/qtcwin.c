@@ -1549,7 +1549,8 @@ void show_help_msg(int msgidx) {
 
 int parse_ry_line(char *line) {
     int j, i = 0, t = -1, f;
-    char lline[40], *token, *wtoken, ttoken[50], tokens[5][15] = {"", "", "", "", ""};	// 5 members, cause possible callsign will AB/CD1EF/P, which will use 3
+    char lline[40], *token, *wtoken, ttoken[50];
+    char tokens[3][QTC_RY_TOKEN_SIZE] = {"", "", ""};
     char *saveptr1, *saveptr2;
     char sep[6] = "";
     int tactivefield;
@@ -1570,14 +1571,14 @@ int parse_ry_line(char *line) {
 	wtoken = strtok_r(lline, " ", &saveptr1);
 	while (wtoken != NULL && nr_parsed_line == 0) {
 	    serial_nr = 0;
-	    strcpy(ttoken, wtoken);
+	    g_strlcpy(ttoken, wtoken, sizeof(ttoken));
 	    sep[0] = '/';
 	    sep[1] = '\0';
 	    token = strtok_r(ttoken, sep, &saveptr2);
 	    t = -1;
 	    while (token != NULL && t < 2) {
 		t++;
-		strcpy(tokens[t], token);
+		g_strlcpy(tokens[t], token, sizeof(tokens[t]));
 		token = strtok_r(NULL, sep, &saveptr2);
 	    }
 	    f = 0;
@@ -1605,21 +1606,7 @@ int parse_ry_line(char *line) {
 	    wtoken = strtok_r(NULL, " ", &saveptr1);
 	}
     } else {
-	strcpy(sep, "/;-: ");
-	token = strtok(lline, sep);
-	while (token != NULL && t < 4) {
-	    t++;
-	    strcpy(tokens[t], token);
-	    token = strtok(NULL, sep);
-	}
-
-	while (t > 2) {
-	    strcat(tokens[1], "/");
-	    strcat(tokens[1], tokens[2]);
-	    strcpy(tokens[t - 1], tokens[t]);
-	    tokens[t][0] = '\0';
-	    t--;
-	}
+	t = qtc_split_ry_line(lline, tokens);
 
 	for (i = 0; i <= t; i++) {
 	    f = 1;
