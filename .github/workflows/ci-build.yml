@@ -8,8 +8,14 @@ on:
 
 jobs:
   build:
+    name: build (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-24.04, ubuntu-latest ]
 
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+
     timeout-minutes: 3
     env:
       TERM: xterm
