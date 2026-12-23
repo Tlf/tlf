@@ -106,14 +106,14 @@ void log_to_disk(const char *logline) {
 
     } else {			/* qso from lan */
 
-	char lan_logline[LOGLINELEN + 1];
+	char lan_logline[LOGLINELEN];   // excluding trailing newline
 
 	g_strlcpy(lan_logline, logline, sizeof(lan_logline));
 	/* pad line with spaces when no frequency data is available */
 	/* (padding to LOGLINELEN - 1 as store_qso() appends a newline) */
 	int padlen = LOGLINELEN - 1 - strlen(lan_logline);
 	if (padlen > 0) {
-	    g_strlcat(lan_logline, spaces(padlen), LOGLINELEN);
+	    g_strlcat(lan_logline, spaces(padlen), sizeof(lan_logline));
 	}
 
 	if (cqwwm2) {	    /* mark as coming from other station */
