@@ -38,6 +38,9 @@ static atomic_bool go = true;
 // don't start until we know what we are doing
 static bool pause_backgrnd_process = true;
 
+// acknowledgment for pause_backgrnd_process
+static bool backgrnd_process_paused = false;
+
 static pthread_mutex_t pause_backgrnd_process_mutex = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t resume_backgrnd_process_cond = PTHREAD_COND_INITIALIZER;
 static pthread_cond_t backgrnd_process_paused_cond = PTHREAD_COND_INITIALIZER;
@@ -50,7 +53,13 @@ void pause_background_process(void) {
     pthread_mutex_lock(&pause_backgrnd_process_mutex);
     assert(!pause_backgrnd_process);
     pause_backgrnd_process = true;
-    pthread_cond_wait(&backgrnd_process_paused_cond, &pause_backgrnd_process_mutex);
+
+    // Wait until the background thread acknowledges the request.
+    // Use a loop because condition-variable waits may wake spuriously.
+    while (!backgrnd_process_paused) {
+	pthread_cond_wait(&backgrnd_process_paused_cond, &pause_backgrnd_process_mutex);
+    }
+
     pthread_mutex_unlock(&pause_backgrnd_process_mutex);
 }
 
@@ -65,8 +74,17 @@ void resume_background_process(void) {
 static void background_process_wait(void) {
     pthread_mutex_lock(&pause_backgrnd_process_mutex);
     if (pause_backgrnd_process) {
+	// Acknowledge the pause request while holding the mutex.
+	backgrnd_process_paused = true;
 	pthread_cond_broadcast(&backgrnd_process_paused_cond);
-	pthread_cond_wait(&resume_backgrnd_process_cond, &pause_backgrnd_process_mutex);
+
+	// Wait in a loop because condition-variable waits may wake spuriously.
+	// The main thread must clear pause_backgrnd_process
+	// and signal this condition while holding the same mutex.
+	while (pause_backgrnd_process) {
+	    pthread_cond_wait(&resume_backgrnd_process_cond, &pause_backgrnd_process_mutex);
+	}
+	backgrnd_process_paused = false;
     }
     pthread_mutex_unlock(&pause_backgrnd_process_mutex);
 }
