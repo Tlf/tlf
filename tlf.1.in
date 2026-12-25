@@ -2237,7 +2237,9 @@ string parsed for:
 	\(lqS\(rq - skip dupes during grab_next
 .RB ( Ctrl-G )
 .br
-	\(lqO\(rq - show only new multipliers
+	\(lqO\(rq - show only new multipliers (spots excluded by
+.B EXCLUDE_MULTILIST
+are never shown)
 .br
 	\(lqX\(rq - show also out-of-band spots when in all-band mode
 .br
@@ -3196,6 +3198,12 @@ Also, in this contest the non-EU stations can use this configuration:
 .IP
 and all EU countries are multipliers and not those from the SA, NA, AF, OC and
 AS continents, so only the EU stations remain as multipliers.
+.
+.IP
+Spots from excluded countries or continents are not marked as multipliers
+in the bandmap either, so the
+.B O
+(only new multipliers) bandmap filter hides them.
 .
 .TP
 \fBUNIQUE_CALL_MULTI\fR=<\fIONCE\fR|\fIALL\fR|\fIBAND\fR|\fIBAND+MODE\fR|\fINONE\fR>
