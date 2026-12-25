@@ -1061,6 +1061,9 @@ static void tlf_cleanup() {
 	close_tlf_rot(my_rot);
     }
 
+    lan_recv_close();
+    lan_send_close();
+
 #ifdef HAVE_LIBXMLRPC
     if (digikeyer == FLDIGI) {
 	fldigi_xmlrpc_cleanup();

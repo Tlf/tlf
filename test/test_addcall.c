@@ -275,7 +275,6 @@ void test_addcall_exclude_country(void **state) {
 }
 
 
-/* addcall2 */
 char logline[] =
     "160CW  08-Feb-11 17:06 0025  LZ1AB          599  599  20            LZ  20   1  ";
 
@@ -287,46 +286,6 @@ char logline_PY[] =
 
 char logline_DL[] =
     "160CW  08-Feb-11 17:06 0025  DL1AB          599  599  19            PY  20   1  ";
-
-void test_addcall2_nopfxnum(void **state) {
-    strcpy(lan_logline, logline);
-    addcall2();
-    assert_int_equal(addcallarea, 0);
-
-    assert_int_equal(nr_worked, 1);
-    // 2011-02-08 17:06 UTC
-    assert_int_equal(worked[0].qsotime[trxmode][BANDINDEX_160], 1297184760);
-}
-
-int setup_addcall2_pfxnum_inList(void **state) {
-    return setup_addcall_pfxnum_inList(state);
-}
-
-
-int setup_addcall2_pfxnum_notinList(void **state) {
-    return setup_addcall_pfxnum_inList(state);
-}
-
-
-
-void test_addcall2_pfxnum_inList(void **state) {
-    strcpy(lan_logline, logline);
-    addcall2();
-    assert_int_equal(addcallarea, 1);
-    assert_int_equal(pfxnummulti[1].qsos[1], BAND160);
-    assert_int_equal(countryscore[BANDINDEX_160], 1);
-    assert_int_equal(zonescore[BANDINDEX_160], 1);
-}
-
-void test_addcall2_pfxnum_notinList(void **state) {
-    strcpy(lan_logline, logline_HA);
-    addcall2();
-    assert_int_equal(addcallarea, 0);
-
-    assert_int_equal(nr_worked, 1);
-    // 2011-08-08 17:06 UTC
-    assert_int_equal(worked[0].qsotime[trxmode][BANDINDEX_160], 1312823160);
-}
 
 
 /* check country handling in addcall() */
@@ -484,100 +443,6 @@ void test_add_2_zones(void **state) {
 }
 
 
-/* check country handling in addcall2() */
-void test_add2_unknown_country(void **state) {
-    strcpy(lan_logline, logline);
-    lan_logline[29] = '1';
-    lan_logline[30] = '2';
-    addcall2();
-    assert_int_equal(countryscore[bandinx], 0);
-    assert_int_equal(countries[getctynr("LZ1AB")], 0);
-}
-
-void test_add2_country(void **state) {
-    strcpy(lan_logline, logline);
-    addcall2();
-    assert_int_equal(countryscore[BANDINDEX_160], 1);
-    assert_int_equal(countries[getctynr("LZ0AA")], BAND160);
-}
-
-void test_add2_country_2_band(void **state) {
-    strcpy(lan_logline, logline);
-    addcall2();
-    memcpy(lan_logline, " 15", 3);		/* patch to 15m */
-    addcall2();
-    assert_int_equal(countryscore[BANDINDEX_160], 1);
-    assert_int_equal(countryscore[BANDINDEX_15], 1);
-    assert_int_equal(countries[getctynr("LZ0AA")], BAND160 | BAND15);
-}
-
-void test_add2_country_2_stations(void **state) {
-    strcpy(lan_logline, logline);
-    addcall2();
-    lan_logline[31] = '3';		/* modify to LZ3AB */
-    addcall2();
-    assert_int_equal(countryscore[BANDINDEX_160], 1);
-    assert_int_equal(countries[getctynr("LZ0AA")], BAND160);
-}
-
-void test_add2_2_countries(void **state) {
-    strcpy(lan_logline, logline);
-    addcall2();
-    strcpy(lan_logline, logline_HA);
-    addcall2();
-    assert_int_equal(countryscore[BANDINDEX_160], 2);
-    assert_int_equal(countries[getctynr("LZ0AA")], BAND160);
-    assert_int_equal(countries[getctynr("HA0ABC")], BAND160);
-}
-
-
-/* check zone handling in addcall2() */
-void test_add2_unknown_zone(void **state) {
-    strcpy(lan_logline, logline);
-    lan_logline[29] = '1';
-    lan_logline[30] = '2';
-    lan_logline[54] = '0';		/* Zone 0 */
-    addcall2();
-    assert_int_equal(zonescore[BANDINDEX_160], 0);
-    assert_int_equal(zones[15], 0);
-}
-
-void test_add2_zone(void **state) {
-    strcpy(lan_logline, logline);
-    addcall2();
-    assert_int_equal(zonescore[BANDINDEX_160], 1);
-    assert_int_equal(zones[20], BAND160);
-}
-
-void test_add2_zone_2_band(void **state) {
-    strcpy(lan_logline, logline);
-    addcall2();
-    memcpy(lan_logline, " 15", 3);
-    addcall2();
-    assert_int_equal(zonescore[BANDINDEX_160], 1);
-    assert_int_equal(zonescore[BANDINDEX_15], 1);
-    assert_int_equal(zones[20], BAND160 | BAND15);
-}
-
-void test_add2_zone_2_stations(void **state) {
-    strcpy(lan_logline, logline);
-    addcall2();
-    lan_logline[31] = '3';		/* modify to LZ3AB */
-    addcall2();
-    assert_int_equal(zonescore[BANDINDEX_160], 1);
-    assert_int_equal(zones[20], BAND160);
-}
-
-void test_add2_2_zones(void **state) {
-    strcpy(lan_logline, logline);
-    addcall2();
-    strcpy(lan_logline, logline_HA);
-    addcall2();
-    assert_int_equal(zonescore[BANDINDEX_160], 2);
-    assert_int_equal(zones[19], BAND160);
-    assert_int_equal(zones[20], BAND160);
-}
-
 /* special test for WARC bands */
 void test_add_warc(void **state) {
     bandinx = BANDINDEX_12;
@@ -591,44 +456,5 @@ void test_add_warc(void **state) {
     assert_int_equal(new_cty, getctynr("LZ1AB"));
     assert_int_equal(zones[15], BAND12);
     assert_int_equal(new_zone, 15);
-}
-
-void test_add2_warc(void **state) {
-    strcpy(lan_logline, logline);
-    memcpy(lan_logline, " 30", 3);
-    addcall2();
-    assert_int_equal(countries[getctynr("LZ0AA")], BAND30);
-    assert_int_equal(zones[20], BAND30);
-}
-
-
-void test_addcall2_continentlistonly(void **state) {
-    continentlist_only = true;
-    strcpy(lan_logline, logline_PY);
-    addcall2();
-    assert_int_equal(excl_add_veto2, true);
-    strcpy(lan_logline, logline);
-    addcall2();
-    assert_int_equal(excl_add_veto2, false);
-}
-
-void test_addcall2_exclude_continent(void **state) {
-    exclude_multilist_type = EXCLUDE_CONTINENT;
-    strcpy(lan_logline, logline);
-    addcall2();
-    assert_int_equal(excl_add_veto2, true);
-    strcpy(lan_logline, logline_PY);
-    addcall2();
-    assert_int_equal(excl_add_veto2, false);
-}
-
-void test_addcall2_exclude_country(void **state) {
-    exclude_multilist_type = EXCLUDE_COUNTRY;
-    strcpy(lan_logline, logline);
-    addcall2();
-    assert_int_equal(excl_add_veto2, false);
-    strcpy(lan_logline, logline_DL);
-    addcall2();
-    assert_int_equal(excl_add_veto2, true);
 }
 

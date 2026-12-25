@@ -26,6 +26,19 @@ int __wrap_wgetch(WINDOW *w) {
     return -1;
 }
 
+char *wgetnstr_input = NULL;
+
+// note: this is used also by getnstr()
+int __wrap_wgetnstr(WINDOW *w, char *buf, int len) {
+    if (wgetnstr_input == NULL) {
+        buf[0] = 0;
+    } else {
+        // note: size of buf must at least len+1
+        g_strlcpy(buf, wgetnstr_input, len + 1);
+    }
+    return OK;
+}
+
 void __wrap_refreshp() {
 }
 
