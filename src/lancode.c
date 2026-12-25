@@ -361,6 +361,20 @@ void send_time(void) {
 
 /* --------- receive and process a message from lan ------*/
 
+static void save_to_landebug(const char *lan_message) {
+    FILE *fp;
+
+    if ((fp = fopen("landebug", "a")) == NULL) {
+	return;
+    }
+
+    char *ts = timestamp_utc();
+    fprintf(fp, "%s-%s\n", ts, lan_message);
+    g_free(ts);
+
+    fclose(fp);
+}
+
 static int lantimesync = 0;
 
 void handle_lan() {
@@ -379,8 +393,10 @@ void handle_lan() {
 	return;
     }
 
+    TLF_LOG_DEBUG("LAN: %s", lan_message);
+
     if (landebug) {
-	TLF_LOG_DEBUG("LAN: %s", lan_message);
+	save_to_landebug(lan_message);
     }
 
     char other_node = lan_message[0];

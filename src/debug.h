@@ -53,4 +53,6 @@ void debug_log(enum tlf_debug_level lvl,
 	       const char *fmt,
 	       ...);
 
+char *timestamp_utc();
+
 #endif /* DEBUG_H */

@@ -1758,12 +1758,12 @@ Specifies on which port number (default \(lq6788\(rq) @PACKAGE_NAME@ is
 listening for broadcasts from other instances.
 .
 .TP
-.B LANDEBUG
+.B LAN_DEBUG
 Activates the debug function for recording @PACKAGE_NAME@ network traffic.
 .
 .IP
 Dumps all @PACKAGE_NAME@ net traffic received on this node into a file named
-.I debuglog
+.I landebug
 in the working directory.
 .
 This log can be used as a backup log for the whole network, as it is easy to
