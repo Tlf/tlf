@@ -13,6 +13,11 @@ void handle_logging(enum tlf_debug_level lvl, char *fmt, ...) {
     // empty
 }
 
+// from debug.h
+char *timestamp_utc() {
+    return g_strdup("dummy");
+}
+
 // from get_time.h
 long timecorr = 0;
 time_t get_time() {
