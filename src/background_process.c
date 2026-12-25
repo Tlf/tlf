@@ -21,6 +21,7 @@
 
 #include <assert.h>
 #include <stdatomic.h>
+#include <unistd.h>
 
 #include "background_process.h"
 #include "cqww_simulator.h"
