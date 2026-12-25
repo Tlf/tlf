@@ -46,6 +46,9 @@ GPtrArray *mults_possible;
  * returns the index of the first applicable multiplier or -1
  */
 static int remember_generic_mult(struct qso_t *qso, bool check_only) {
+    if (qso->mult1_value == NULL) {
+	return -1;  // no mult1 was set, skip processing
+    }
     static GRegex *regex = NULL;
     if (regex == NULL) {
 	// words with trailing space(s) or at the end of string
