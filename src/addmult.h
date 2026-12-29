@@ -37,7 +37,6 @@ typedef struct {
 
 int addmult(struct qso_t *qso);
 int check_mult(struct qso_t *qso);
-void addmult_lan(void);
 char *get_mult(int n);
 int get_mult_count(void);
 unsigned int get_matching_length(char *str, unsigned int n);

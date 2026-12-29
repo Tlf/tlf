@@ -846,18 +846,16 @@ int callinput(void) {
 	    case ALT_I: {
 		if (lan_active) {
 
-		    for (t = 0; t <= 5; t++)
-			mvaddstr(14 + t, 1, spaces(60));
+		    // left-align and truncate talk messages to fit the width
+		    for (t = 0; t < TALK_LINES; t++) {
+			mvprintw(15 + t, 1, "%-*.*s",
+				 TALK_LINE_LENGTH, TALK_LINE_LENGTH, talkarray[t]);
+		    }
 
-		    for (t = 0; t <= 4; t++)
-			mvaddstr(15 + t, 1, talkarray[t]);
-		    nicebox(14, 0, 5, 59, "Messages");
+		    nicebox(14, 0, TALK_LINES, TALK_LINE_LENGTH, "Messages");
 
 		    refreshp();
 		    key_get();
-		    attron(COLOR_PAIR(C_LOG) | A_STANDOUT);
-		    for (t = 0; t <= 6; t++)
-			mvaddstr(14 + t, 0, spaces(61));
 
 		    clear_display();
 		}

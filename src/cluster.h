@@ -20,7 +20,7 @@ void cluster_cleanup(void);
 
 char *get_cluster_target(void);
 
-void receive_packet(void);
+void handle_packet(void);
 void send_to_cluster(const char *);
 void add_cluster_text(const char *s);
 void add_other_text(const char *s);
