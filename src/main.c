@@ -258,8 +258,8 @@ char qtc_phsend_message[14][80] = {
 };
 
 bool qtcrec_record = false;
-char qtcrec_record_command[2][50] = {"rec -r 8000", "-q &"};
-char qtcrec_record_command_shutdown[50] = "pkill -SIGINT -n rec";
+char qtcrec_record_command[2][50] = {"rec -r 8000 ", " -q &"};
+char qtcrec_record_command_shutdown[50] = "rec";
 char qtc_cap_calls[40] = "";
 bool qtc_auto_filltime = false;
 bool qtc_recv_lazy = false;
