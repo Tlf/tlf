@@ -195,7 +195,6 @@ static int getctydata_internal(char *call, bool get_country) {
     prefix_data *pfx = prefix_by_index(w);
     countrynr = pfx->dxcc_ctynr;
     sprintf(cqzone, "%02d", pfx->cq);
-    sprintf(ituzone, "%02d", pfx->itu);
 
     g_strlcpy(continent, pfx->continent, 3);
 

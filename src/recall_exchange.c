@@ -20,7 +20,9 @@
 
 
 #include <string.h>
+#include <stdio.h>
 
+#include "getctydata.h"
 #include "globalvars.h"
 #include "initial_exchange.h"
 #include "tlf.h"
@@ -104,7 +106,10 @@ int get_proposed_exchange(void) {
 	if (CONTEST_IS(CQWW) || wazmult) {
 	    strcpy(proposed_exchange, cqzone);
 	} else if (itumult) {
-	    strcpy(proposed_exchange, ituzone);
+	    char itu_zone[3];
+	    prefix_data *pfx = getctyinfo(current_qso.call);
+	    snprintf(itu_zone, sizeof(itu_zone), "%02d", pfx->itu);
+	    strcpy(proposed_exchange, itu_zone);
 	}
 	if (proposed_exchange[0] != 0) {
 	    found = 1;

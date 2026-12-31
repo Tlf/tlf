@@ -241,7 +241,6 @@ char band[NBANDS][4] =
 char proposed_exchange[80];
 char mode[20] = "Log     ";
 char cqzone[3] = "";
-char ituzone[3] = "";
 char continent[3] = "";
 char wpx_prefix[11] = "";
 int bandindex = 0;

@@ -26,6 +26,7 @@
 
 
 #include <stdlib.h>
+#include <stdio.h>
 #include <string.h>
 #include <unistd.h>
 #include <ctype.h>
@@ -37,6 +38,7 @@
 #include "change_rst.h"
 #include "cleanup.h"
 #include "globalvars.h"
+#include "getctydata.h"
 #include "keyer.h"
 #include "keystroke_names.h"
 #include "lancode.h"
@@ -121,10 +123,14 @@ int getexchange(void) {
 
     if ((CONTEST_IS(CQWW) || wazmult || itumult)
 	    && (current_qso.comment[0] == '\0') && (strlen(current_qso.call) != 0)) {
-	if (itumult)
-	    strcpy(current_qso.comment, ituzone);
-	else
+	if (itumult) {
+	    char itu_zone[3];
+	    prefix_data *pfx = getctyinfo(current_qso.call);
+	    snprintf(itu_zone, sizeof(itu_zone), "%02d", pfx->itu);
+	    strcpy(current_qso.comment, itu_zone);
+	} else {
 	    strcpy(current_qso.comment, cqzone);
+	}
     }
     if ((exc_cont) && (current_qso.comment[0] == '\0')
 	    && (strlen(current_qso.call) != 0)) {
