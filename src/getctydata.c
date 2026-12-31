@@ -165,19 +165,16 @@ prefix_data *getctyinfo(const char *call) {
 
 char *get_ituzone(const char *call) {
     prefix_data *pfx = getctyinfo(call);
-
     return g_strdup_printf("%02d", pfx->itu);
 }
 
 char *get_cqzone(const char *call) {
     prefix_data *pfx = getctyinfo(call);
-
     return g_strdup_printf("%02d", pfx->cq);
 }
 
 char *get_continent(const char *call) {
     prefix_data *pfx = getctyinfo(call);
-
     return g_strdup(pfx->continent);
 }
 
