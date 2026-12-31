@@ -369,7 +369,7 @@ int score2(char *line) {
 
 
 /* ----------------------------------------------------------------- */
-/* calculates continent from zone and sets 'continent' variable      */
+/* calculates continent from zone */
 char *calc_continent(int zone) {
     char *continent;
 

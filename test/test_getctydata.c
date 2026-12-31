@@ -202,6 +202,12 @@ void test_get_cqzone(void **state) {
     g_free(cq_zone);
 }
 
+void test_get_continent(void **state) {
+    char *continent = get_continent("LA3BB");
+    assert_string_equal(continent, "EU");
+    g_free(continent);
+}
+
 void test_someidea(void **data) {
     assert_int_not_equal(getpfxindex("DJ0LN/A", NULL), -1);
     assert_int_not_equal(getpfxindex("PA/DJ0LN/P", NULL), -1);

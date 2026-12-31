@@ -88,10 +88,8 @@ int teardown_default(void **state) {
     return 0;
 }
 
-void check_score_to_continent(int i, char * cont) {
-    strcpy(continent, "abc");
-    assert_string_equal(calc_continent(i), cont);
-    assert_string_equal(continent, "abc"); /* do not touch 'continent' */
+void check_score_to_continent(int i, const char *expected) {
+    assert_string_equal(calc_continent(i), expected);
 }
 
 void test_calc_continent(void **state) {

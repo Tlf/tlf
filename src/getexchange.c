@@ -135,7 +135,9 @@ int getexchange(void) {
     }
     if ((exc_cont) && (current_qso.comment[0] == '\0')
 	    && (strlen(current_qso.call) != 0)) {
+	char *continent = get_continent(current_qso.call);
 	strcpy(current_qso.comment, continent);
+	g_free(continent);
     }
 
     if (CONTEST_IS(STEWPERRY)) {

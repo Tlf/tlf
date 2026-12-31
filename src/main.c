@@ -282,7 +282,6 @@ char qsonrstr[5] = "0001";
 char band[NBANDS][4] =
 { "160", " 80", " 60", " 40", " 30", " 20", " 17", " 15", " 12", " 10", "???" };
 char proposed_exchange[80];
-char continent[3] = "";
 char wpx_prefix[11] = "";
 int totalmults = 0;
 int totalcountries = 0;

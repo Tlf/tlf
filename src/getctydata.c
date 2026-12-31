@@ -175,6 +175,12 @@ char *get_cqzone(const char *call) {
     return g_strdup_printf("%02d", pfx->cq);
 }
 
+char *get_continent(const char *call) {
+    prefix_data *pfx = getctyinfo(call);
+
+    return g_strdup(pfx->continent);
+}
+
 /* lookup dxcc cty number from callsign */
 int getctynr(char *call) {
     int w;
@@ -206,8 +212,6 @@ static int getctydata_internal(char *call, bool get_country) {
     // fill global variables
     prefix_data *pfx = prefix_by_index(w);
     countrynr = pfx->dxcc_ctynr;
-
-    g_strlcpy(continent, pfx->continent, 3);
 
     return get_country ? countrynr : w;
 }
