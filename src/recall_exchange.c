@@ -103,7 +103,9 @@ int get_proposed_exchange(void) {
     if (found < 0) {
 	// get current zone for zone-based contest
 	if (CONTEST_IS(CQWW) || wazmult) {
-	    strcpy(proposed_exchange, cqzone);
+	    char *cq_zone = get_cqzone(current_qso.call);
+	    strcpy(proposed_exchange, cq_zone);
+	    g_free(cq_zone);
 	} else if (itumult) {
 	    char *itu_zone = get_ituzone(current_qso.call);
 	    strcpy(proposed_exchange, itu_zone);

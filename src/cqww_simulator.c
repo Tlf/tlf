@@ -122,16 +122,16 @@ void cqww_simulator(void) {
 	strcpy(callcpy, CALLMASTERARRAY(callnumber));
 	getctydata(callcpy);
 
-	char save = cqzone[0];
+	char *cq_zone = get_cqzone(callcpy);
 	if (get_time() % 2 == 0) {  // use short numbers randomly
-	    cqzone[0] = short_number(cqzone[0]);
+	    cq_zone[0] = short_number(cq_zone[0]);
 	}
 
-	char *str = g_strdup_printf("TU 5NN %s", cqzone);
+	char *str = g_strdup_printf("TU 5NN %s", cq_zone);
 	sendmessage(str);
 	write_keyer();
 	g_free(str);
-	cqzone[0] = save;
+	g_free(cq_zone);
 
 	repeat_count = 0;
 	restore_tone();

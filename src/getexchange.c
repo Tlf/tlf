@@ -128,7 +128,9 @@ int getexchange(void) {
 	    strcpy(current_qso.comment, itu_zone);
 	    g_free(itu_zone);
 	} else {
-	    strcpy(current_qso.comment, cqzone);
+	    char *cq_zone = get_cqzone(current_qso.call);
+	    strcpy(current_qso.comment, cq_zone);
+	    g_free(cq_zone);
 	}
     }
     if ((exc_cont) && (current_qso.comment[0] == '\0')

@@ -323,8 +323,11 @@ int callinput(void) {
 
 		    if (strlen(current_qso.call) > 2) {
 			if ((CONTEST_IS(CQWW) || wazmult)
-				&& current_qso.comment[0] == '\0')
-			    strcpy(current_qso.comment, cqzone);
+				&& current_qso.comment[0] == '\0') {
+			    char *cq_zone = get_cqzone(current_qso.call);
+			    strcpy(current_qso.comment, cq_zone);
+			    g_free(cq_zone);
+			}
 
 			if (itumult && current_qso.comment[0] == '\0') {
 			    char *itu_zone = get_ituzone(current_qso.call);

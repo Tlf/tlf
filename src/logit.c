@@ -31,6 +31,7 @@
 #include "cqww_simulator.h"
 #include "callinput.h"
 #include "clear_display.h"
+#include "getctydata.h"
 #include "getexchange.h"
 #include "globalvars.h"
 #include "keystroke_names.h"
@@ -93,7 +94,9 @@ void logit(void) {
 	if ((trxmode == CWMODE || trxmode == DIGIMODE)
 		&& (callreturn == '\n') && ctcomp) {
 	    callreturn = BACKSLASH;
-	    strcpy(current_qso.comment, cqzone);
+	    char *cq_zone = get_cqzone(current_qso.call);
+	    strcpy(current_qso.comment, cq_zone);
+	    g_free(cq_zone);
 	}
 
 	if ((callreturn == TAB || callreturn == SPACE)) {
@@ -121,8 +124,11 @@ void logit(void) {
 		    if (recall_exchange() == -1) {
 			if (itumult)
 			    strcpy(current_qso.comment, itustr);	/* fill in the ITUzone */
-			else
-			    strcpy(current_qso.comment, cqzone);	/* fill in the CQzone */
+			else {
+			    char *cq_zone = get_cqzone(current_qso.call);
+			    strcpy(current_qso.comment, cq_zone);	/* fill in the CQzone */
+			    g_free(cq_zone);
+			}
 		    }
 
 		    refresh_comment();
@@ -140,8 +146,11 @@ void logit(void) {
 		    && (defer_store == 0)) {	/* S&P mode */
 
 		if (CONTEST_IS(CQWW)) {
-		    if (strlen(current_qso.comment) == 0 && recall_exchange() == -1)
-			strcpy(current_qso.comment, cqzone);	/* fill in the zone */
+		    if (strlen(current_qso.comment) == 0 && recall_exchange() == -1) {
+			char *cq_zone = get_cqzone(current_qso.call);
+			strcpy(current_qso.comment, cq_zone);	/* fill in the zone */
+			g_free(cq_zone);
+		    }
 
 		    refresh_comment();
 

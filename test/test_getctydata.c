@@ -196,6 +196,12 @@ void test_get_ituzone(void **state) {
     g_free(itu_zone);
 }
 
+void test_get_cqzone(void **state) {
+    char *cq_zone = get_cqzone("LA3BB");
+    assert_string_equal(cq_zone, "14");
+    g_free(cq_zone);
+}
+
 void test_someidea(void **data) {
     assert_int_not_equal(getpfxindex("DJ0LN/A", NULL), -1);
     assert_int_not_equal(getpfxindex("PA/DJ0LN/P", NULL), -1);

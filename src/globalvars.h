@@ -91,7 +91,6 @@ extern bool rig_mode_sync;
 
 extern struct tm *time_ptr;
 
-extern char cqzone[];
 extern char continent[];
 extern bool itumult;
 
