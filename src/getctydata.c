@@ -67,7 +67,7 @@ void change_area(char *call, char area) {
  * e.g. DL1XYZ/PA gives PA/DL1XYZ
  * caller has to free the copy after use
  */
-int getpfxindex(char *checkcallptr, char **normalized_call) {
+int getpfxindex(const char *checkcallptr, char **normalized_call) {
     char checkcall[17] = "";
     char strippedcall[17] = "";
 
@@ -158,15 +158,13 @@ int getpfxindex(char *checkcallptr, char **normalized_call) {
 }
 
 /* lookup dxcc country and prefix information from callsign */
-prefix_data *getctyinfo(char *call) {
+prefix_data *getctyinfo(const char *call) {
     int w = getpfxindex(call, NULL);
     return prefix_by_index(w);
 }
 
 char *get_ituzone(const char *call) {
-    char *call_copy = g_strdup(call);
-    prefix_data *pfx = getctyinfo(call_copy);
-    g_free(call_copy);
+    prefix_data *pfx = getctyinfo(call);
 
     return g_strdup_printf("%02d", pfx->itu);
 }

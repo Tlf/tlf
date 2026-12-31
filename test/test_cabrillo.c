@@ -68,7 +68,7 @@ int getctynr(char *call) {
     return 42;
 }
 
-prefix_data *getctyinfo(char *call) {
+prefix_data *getctyinfo(const char *call) {
     return NULL;
 }
 

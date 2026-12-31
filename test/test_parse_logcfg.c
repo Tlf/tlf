@@ -121,7 +121,7 @@ int foc_score(char *a) {
     return 0;
 }
 
-prefix_data *getctyinfo(char *call) {
+prefix_data *getctyinfo(const char *call) {
     return NULL;
 }
 
