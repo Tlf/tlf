@@ -94,7 +94,7 @@ void rst_init(char *init_string) {
     }
 }
 
-int getctydata(char *checkcallptr) {
+int getctydata(const char *checkcallptr) {
     // used for "PFX_NUM_MULTIS=W,VE,VK,ZL,ZS,JA,PY,UA9"
     if (g_str_has_prefix(checkcallptr, "W")) return 18;
     if (g_str_has_prefix(checkcallptr, "VE")) return 17;
