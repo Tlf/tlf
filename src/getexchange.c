@@ -124,10 +124,9 @@ int getexchange(void) {
     if ((CONTEST_IS(CQWW) || wazmult || itumult)
 	    && (current_qso.comment[0] == '\0') && (strlen(current_qso.call) != 0)) {
 	if (itumult) {
-	    char itu_zone[3];
-	    prefix_data *pfx = getctyinfo(current_qso.call);
-	    snprintf(itu_zone, sizeof(itu_zone), "%02d", pfx->itu);
+	    char *itu_zone = get_ituzone(current_qso.call);
 	    strcpy(current_qso.comment, itu_zone);
+	    g_free(itu_zone);
 	} else {
 	    strcpy(current_qso.comment, cqzone);
 	}

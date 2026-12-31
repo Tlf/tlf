@@ -327,10 +327,9 @@ int callinput(void) {
 			    strcpy(current_qso.comment, cqzone);
 
 			if (itumult && current_qso.comment[0] == '\0') {
-			    char itu_zone[3];
-			    prefix_data *pfx = getctyinfo(current_qso.call);
-			    snprintf(itu_zone, sizeof(itu_zone), "%02d", pfx->itu);
+			    char *itu_zone = get_ituzone(current_qso.call);
 			    strcpy(current_qso.comment, itu_zone);
+			    g_free(itu_zone);
 			}
 
 			if (current_qso.comment[0] == '\0') {

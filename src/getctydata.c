@@ -163,6 +163,14 @@ prefix_data *getctyinfo(char *call) {
     return prefix_by_index(w);
 }
 
+char *get_ituzone(const char *call) {
+    char *call_copy = g_strdup(call);
+    prefix_data *pfx = getctyinfo(call_copy);
+    g_free(call_copy);
+
+    return g_strdup_printf("%02d", pfx->itu);
+}
+
 /* lookup dxcc cty number from callsign */
 int getctynr(char *call) {
     int w;

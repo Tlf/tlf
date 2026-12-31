@@ -190,6 +190,12 @@ void test_suffix_getctydata(void **state) {
     assert_int_equal(getctydata("LA3BB/P"), cty_la);
 }
 
+void test_get_ituzone(void **state) {
+    char *itu_zone = get_ituzone("LA3BB");
+    assert_string_equal(itu_zone, "18");
+    g_free(itu_zone);
+}
+
 void test_someidea(void **data) {
     assert_int_not_equal(getpfxindex("DJ0LN/A", NULL), -1);
     assert_int_not_equal(getpfxindex("PA/DJ0LN/P", NULL), -1);

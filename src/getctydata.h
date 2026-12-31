@@ -24,6 +24,7 @@
 #include "dxcc.h"
 
 prefix_data *getctyinfo(char *call);
+char *get_ituzone(const char *call);
 int getctynr(char *call);
 int getctydata(char *call);
 int getctydata_pfx(char *call);
