@@ -385,7 +385,6 @@ int stop_backgrnd_process = 1;	/* dont start until we know what we are doing */
 
 bool wazmult = false;		/* to add the ability of WAZ zones to be multiplier */
 bool itumult = false;		/* to add the ability of ITU zones to be multiplier */
-char itustr[3];
 
 bool nopacket = false;		/* set if tlf is called with '-n' */
 

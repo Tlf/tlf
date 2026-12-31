@@ -30,6 +30,14 @@
 // OBJECT ../src/score.o
 // OBJECT ../src/utils.o
 
+// from getctydata.c
+char *get_ituzone(const char *call) {
+    return g_strdup("42");
+}
+char *get_cqzone(const char *call) {
+    return g_strdup("07");
+}
+
 void checkexchange(struct qso_t *qso, bool interactive) {}
 
 char section[8] = "";       // defined in getexchange.c

@@ -10,6 +10,14 @@
 // OBJECT ../src/initial_exchange.o
 // OBJECT ../src/utils.o
 
+// from getctydata.c
+char *get_ituzone(const char *call) {
+    return g_strdup("42");
+}
+char *get_cqzone(const char *call) {
+    return g_strdup("07");
+}
+
 contest_config_t config_any = {
     .id = 123,
     .name = QSO_MODE,
