@@ -64,7 +64,7 @@ static void showinfo_internal(int pfx_index) {
 	mvprintw(LINES - 1, 26, " %s %02d", pfx->continent, pfx->cq);
 
 	if (pfx_index != my.countrynr
-	    && 0 == get_qrb(pfx->lat, pfx->lon, &range, &bearing)) {
+		&& 0 == get_qrb(pfx->lat, pfx->lon, &range, &bearing)) {
 	    mvprintw(LINES - 1, 35, "%.0f km/%.0f deg ", range, bearing);
 	}
 

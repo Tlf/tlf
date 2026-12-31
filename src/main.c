@@ -413,7 +413,6 @@ char hiscountry[40];
 
 bool wazmult = false;		/* to add the ability of WAZ zones to be multiplier */
 bool itumult = false;		/* to add the ability of ITU zones to be multiplier */
-char itustr[3];
 
 bool nopacket = false;		/* set if tlf is called with '-n' */
 bool trx_control_disabled = false;	/* set if tlf is called with '-r' */

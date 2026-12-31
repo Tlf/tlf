@@ -65,7 +65,6 @@ static void log_qso() {
 }
 
 void logit(void) {
-    extern char itustr[];
     extern int defer_store;
 
     int callreturn = 0;
@@ -122,9 +121,11 @@ void logit(void) {
 		if (CONTEST_IS(CQWW) || wazmult || itumult) {
 
 		    if (recall_exchange() == -1) {
-			if (itumult)
-			    strcpy(current_qso.comment, itustr);	/* fill in the ITUzone */
-			else {
+			if (itumult) {
+			    char *itu_zone = get_ituzone(current_qso.call);
+			    strcpy(current_qso.comment, itu_zone);	/* fill in the ITUzone */
+			    g_free(itu_zone);
+			} else {
 			    char *cq_zone = get_cqzone(current_qso.call);
 			    strcpy(current_qso.comment, cq_zone);	/* fill in the CQzone */
 			    g_free(cq_zone);
