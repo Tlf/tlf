@@ -105,6 +105,7 @@ static int remember_generic_mult(struct qso_t *qso, bool check_only) {
 static int addmult_internal(struct qso_t *qso, bool check_only) {
     int mult_index = -1;
     int idx;
+    int ctynr = getctynr(qso->call);
     char *stripped_comment;
 
     stripped_comment = strdup(qso->comment);
@@ -143,7 +144,7 @@ static int addmult_internal(struct qso_t *qso, bool check_only) {
     }
 
     // ------------------------------- section ----------------------------
-    else if (dx_arrlsections && (countrynr == w_cty || countrynr == ve_cty)) {
+    else if (dx_arrlsections && (ctynr == w_cty || ctynr == ve_cty)) {
 
 	idx = get_exact_mult_index(qso->mult1_value);
 	if (idx >= 0) {

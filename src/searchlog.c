@@ -485,6 +485,7 @@ void displayWorkedZonesCountries(int z) {
 
     static int pxnr;
     int pfxnumcntidx;
+    int ctynr = getctynr(current_qso.call);
 
     /* print worked zones and countrys for each band in checkwindow */
     wattron(search_win, COLOR_PAIR(C_HEADER) | A_STANDOUT);
@@ -499,40 +500,40 @@ void displayWorkedZonesCountries(int z) {
 
     if (CONTEST_IS(CQWW) || !iscontest || CONTEST_IS(PACC_PA)) {
 
-	if ((countries[countrynr] & BAND10) != 0) {
+	if ((countries[ctynr] & BAND10) != 0) {
 	    mvwaddstr(search_win, 1, 36, "C");
 	    mvwaddstr(search_win, 1, 1, " 10");
 	}
-	if ((countries[countrynr] & BAND15) != 0) {
+	if ((countries[ctynr] & BAND15) != 0) {
 	    mvwaddstr(search_win, 2, 36, "C");
 	    mvwaddstr(search_win, 2, 1, " 15");
 	}
-	if ((countries[countrynr] & BAND20) != 0) {
+	if ((countries[ctynr] & BAND20) != 0) {
 	    mvwaddstr(search_win, 3, 36, "C");
 	    mvwaddstr(search_win, 3, 1, " 20");
 	}
-	if ((countries[countrynr] & BAND40) != 0) {
+	if ((countries[ctynr] & BAND40) != 0) {
 	    mvwaddstr(search_win, 4, 36, "C");
 	    mvwaddstr(search_win, 4, 1, " 40");
 	}
-	if ((countries[countrynr] & BAND80) != 0) {
+	if ((countries[ctynr] & BAND80) != 0) {
 	    mvwaddstr(search_win, 5, 36, "C");
 	    mvwaddstr(search_win, 5, 1, " 80");
 	}
-	if ((countries[countrynr] & BAND160) != 0) {
+	if ((countries[ctynr] & BAND160) != 0) {
 	    mvwaddstr(search_win, 6, 1, "160");
 	    mvwaddstr(search_win, 6, 36, "C");
 	}
 	if (IsAllBand()) {
-	    if ((countries[countrynr] & BAND12) != 0) {
+	    if ((countries[ctynr] & BAND12) != 0) {
 		mvwaddstr(search_win, 7, 1, " 12");
 		mvwaddstr(search_win, 7, 36, "C");
 	    }
-	    if ((countries[countrynr] & BAND17) != 0) {
+	    if ((countries[ctynr] & BAND17) != 0) {
 		mvwaddstr(search_win, 8, 1, " 17");
 		mvwaddstr(search_win, 8, 36, "C");
 	    }
-	    if ((countries[countrynr] & BAND30) != 0) {
+	    if ((countries[ctynr] & BAND30) != 0) {
 		mvwaddstr(search_win, 9, 1, " 30");
 		mvwaddstr(search_win, 9, 36, "C");
 	    }
@@ -564,16 +565,16 @@ void displayWorkedZonesCountries(int z) {
 	getpx(current_qso.call);
 	pxnr = districtnumber(wpx_prefix);
 
-	if ((countrynr == w_cty) ||
-		(countrynr == ve_cty) ||
-		(countrynr == ja_cty) ||
-		(countrynr == py_cty) ||
-		(countrynr == lu_cty) ||
-		(countrynr == ua9_cty) ||
-		(countrynr == zl_cty) ||
-		(countrynr == ce_cty) ||
-		(countrynr == zs_cty) ||
-		(countrynr == vk_cty)) {
+	if ((ctynr == w_cty) ||
+		(ctynr == ve_cty) ||
+		(ctynr == ja_cty) ||
+		(ctynr == py_cty) ||
+		(ctynr == lu_cty) ||
+		(ctynr == ua9_cty) ||
+		(ctynr == zl_cty) ||
+		(ctynr == ce_cty) ||
+		(ctynr == zs_cty) ||
+		(ctynr == vk_cty)) {
 	    if ((pacc_qsos[0][pxnr] & BAND160) == BAND160)
 		mvwaddstr(search_win, 6, 37, "M");
 
@@ -599,14 +600,13 @@ void displayWorkedZonesCountries(int z) {
 	getpx(current_qso.call);
 	pxnr = districtnumber(wpx_prefix);
 
-	getctydata(current_qso.call);
 	pfxnumcntidx = -1;
 	int tbandidx = -1;
 
 	if (pfxnummultinr >= 0) {
 	    int pfxi = 0;
 	    while (pfxi < pfxnummultinr) {
-		if (pfxnummulti[pfxi].countrynr == countrynr) {
+		if (pfxnummulti[pfxi].countrynr == ctynr) {
 		    pfxnumcntidx = pfxi;
 		    break;
 		}
@@ -616,7 +616,7 @@ void displayWorkedZonesCountries(int z) {
 	if (pfxnumcntidx >= 0) {
 	    tbandidx = pfxnummulti[pfxnumcntidx].qsos[pxnr];
 	} else {
-	    tbandidx = countries[countrynr];
+	    tbandidx = countries[ctynr];
 	}
 
 	if ((tbandidx & BAND160) == BAND160) {
@@ -645,6 +645,7 @@ void searchlog() {
 
     dxcc_data *dx;
     int zone;
+    int ctynr;
 
     if (!initialized) {
 	InitSearchPanel();
@@ -661,7 +662,8 @@ void searchlog() {
 
 
 	/* prepare and print lower line of checkwindow */
-	dx = dxcc_by_index(countrynr);
+	ctynr = getctynr(current_qso.call);
+	dx = dxcc_by_index(ctynr);
 	get_proposed_exchange();
 	displayCallInfo(dx, wpx_prefix);
 	zone = zone_nr(proposed_exchange); //TODO is this correct?

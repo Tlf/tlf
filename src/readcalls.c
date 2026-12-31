@@ -158,8 +158,8 @@ int readcalls(const char *logfile, bool interactive) {
 		continue;		/* skip further processing for note entry */
 	    }
 
-	    /* get the country number, not known at this point */
-	    countrynr = getctydata(qso->call);
+	    /* update the WPX prefix before exchange processing */
+	    getctydata(qso->call);
 	    checkexchange(qso, false);
 	    if (qso->normalized_comment != NULL && strlen(qso->normalized_comment) > 0) {
 		strcpy(qso->comment, qso->normalized_comment);

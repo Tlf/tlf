@@ -17,7 +17,7 @@
 // OBJECT ../src/utils.o
 
 /* dummys */
-int getctynr(char *checkcall) {
+int getctynr(const char *checkcall) {
     return 42;
 }
 

@@ -382,7 +382,8 @@ int getexchange(void) {
 		align_serial_number();
 	    }
 
-	    if (CONTEST_IS(PACC_PA) && (countrynr != my.countrynr)) {
+	    int ctynr = getctynr(current_qso.call);
+	    if (CONTEST_IS(PACC_PA) && (ctynr != my.countrynr)) {
 		align_serial_number();
 	    }
 
@@ -408,8 +409,8 @@ int getexchange(void) {
 		}
 		refreshp();
 		break;
-	    } else if (CONTEST_IS(CQWW) && trxmode == DIGIMODE && ((countrynr == w_cty)
-		       || (countrynr == ve_cty))) {
+	    } else if (CONTEST_IS(CQWW) && trxmode == DIGIMODE && ((ctynr == w_cty)
+		       || (ctynr == ve_cty))) {
 		if (strlen(current_qso.comment) < 5) {
 		    mvaddstr(13, 54, "state/prov?");
 		    mvaddstr(12, 54, current_qso.comment);

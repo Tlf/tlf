@@ -69,7 +69,6 @@ extern char wpx_prefix[];
 extern int zonescore[NBANDS];
 extern int countryscore[NBANDS];
 extern int qsonum;
-extern int countrynr;
 extern int w_cty;
 extern int ve_cty;
 extern bool pfxmult;

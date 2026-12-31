@@ -770,7 +770,7 @@ int callinput(void) {
 		int currentterm = miniterm;
 		miniterm = 0;
 		prefix_data *pfx = getctyinfo(current_qso.call);
-		muf(pfx->lat, pfx->lon);
+		muf(pfx->lat, pfx->lon, pfx->dxcc_ctynr);
 		miniterm = currentterm;
 		clear_display();
 

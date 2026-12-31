@@ -67,7 +67,7 @@ bool country_found(char prefix[]) {
     } else
 	strcpy(tmpcall, current_qso.call);
 
-    countrynr = getctydata(tmpcall);
+    int countrynr = getctydata(tmpcall);
 
     return is_in_countrylist(countrynr);
 }

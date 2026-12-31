@@ -63,9 +63,9 @@ int pacc_pa(void) {
 
     pxnr = districtnumber(wpx_prefix);
 
-    getctydata(current_qso.call);
+    int ctynr = getctydata(current_qso.call);
 
-    if (countrynr == w_cty) {
+    if (ctynr == w_cty) {
 
 	if ((pacc_qsos[0][pxnr] & i) == 0) {
 	    pacc_qsos[0][pxnr] = pacc_qsos[0][pxnr] | i;
@@ -74,7 +74,7 @@ int pacc_pa(void) {
 	}
 	k = 0;
 
-    } else if (countrynr == ve_cty) {
+    } else if (ctynr == ve_cty) {
 	if ((pacc_qsos[1][pxnr] & i) == 0) {
 	    pacc_qsos[1][pxnr] = pacc_qsos[1][pxnr] | i;
 	    countryscore[j]++;
@@ -82,7 +82,7 @@ int pacc_pa(void) {
 	}
 	k = 0;
 
-    } else if (countrynr == zl_cty) {
+    } else if (ctynr == zl_cty) {
 	if ((pacc_qsos[2][pxnr] & i) == 0) {
 	    pacc_qsos[2][pxnr] = pacc_qsos[2][pxnr] | i;
 	    countryscore[j]++;
@@ -90,7 +90,7 @@ int pacc_pa(void) {
 	}
 	k = 0;
 
-    } else if (countrynr == ja_cty) {
+    } else if (ctynr == ja_cty) {
 	if ((pacc_qsos[3][pxnr] & i) == 0) {
 	    pacc_qsos[3][pxnr] = pacc_qsos[3][pxnr] | i;
 	    countryscore[j]++;
@@ -98,7 +98,7 @@ int pacc_pa(void) {
 	}
 	k = 0;
 
-    } else if (countrynr == py_cty) {
+    } else if (ctynr == py_cty) {
 	if ((pacc_qsos[4][pxnr] & i) == 0) {
 	    pacc_qsos[4][pxnr] = pacc_qsos[4][pxnr] | i;
 	    countryscore[j]++;
@@ -106,7 +106,7 @@ int pacc_pa(void) {
 	}
 	k = 0;
 
-    } else if (countrynr == ce_cty) {
+    } else if (ctynr == ce_cty) {
 	if ((pacc_qsos[5][pxnr] & i) == 0) {
 	    pacc_qsos[5][pxnr] = pacc_qsos[5][pxnr] | i;
 	    countryscore[j]++;
@@ -114,7 +114,7 @@ int pacc_pa(void) {
 	}
 	k = 0;
 
-    } else if (countrynr == lu_cty) {
+    } else if (ctynr == lu_cty) {
 	if ((pacc_qsos[6][pxnr] & i) == 0) {
 	    pacc_qsos[6][pxnr] = pacc_qsos[6][pxnr] | i;
 	    countryscore[j]++;
@@ -122,7 +122,7 @@ int pacc_pa(void) {
 	}
 	k = 0;
 
-    } else if (countrynr == vk_cty) {
+    } else if (ctynr == vk_cty) {
 	if ((pacc_qsos[7][pxnr] & i) == 0) {
 	    pacc_qsos[7][pxnr] = pacc_qsos[7][pxnr] | i;
 	    countryscore[j]++;
@@ -130,7 +130,7 @@ int pacc_pa(void) {
 	}
 	k = 0;
 
-    } else if (countrynr == zs_cty) {
+    } else if (ctynr == zs_cty) {
 	if ((pacc_qsos[8][pxnr] & i) == 0) {
 	    pacc_qsos[8][pxnr] = pacc_qsos[8][pxnr] | i;
 	    countryscore[j]++;
@@ -138,7 +138,7 @@ int pacc_pa(void) {
 	}
 	k = 0;
 
-    } else if (countrynr == ua9_cty) {
+    } else if (ctynr == ua9_cty) {
 	if ((pxnr == 9) || (pxnr == 0)) {
 	    if ((pacc_qsos[9][pxnr] & i) == 0) {
 		pacc_qsos[9][pxnr] = pacc_qsos[9][pxnr] | i;

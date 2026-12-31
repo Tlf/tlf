@@ -64,7 +64,7 @@ int modify_attr(int attr) { // FIXME: remove once info() moved to UI code
     return 0;
 }
 
-int getctynr(char *call) {
+int getctynr(const char *call) {
     return 42;
 }
 

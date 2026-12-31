@@ -246,15 +246,6 @@ void test_not_in_countrylist(void **state) {
     assert_int_equal(is_in_countrylist(getctynr("CE")), false);
 }
 
-void test_in_countrylist_keeps_countrynr(void **state) {
-    init_countrylist();
-    countrynr = 42;
-    assert_int_equal(is_in_countrylist(getctynr("DL")), true);
-    assert_int_equal(is_in_countrylist(getctynr("CE")), false);
-    assert_int_equal(countrynr, 42);
-}
-
-
 void test_country_found(void **state) {
     /* nothing to find in empty list */
     strcpy(current_qso.call, "LZ1AB");

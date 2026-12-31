@@ -246,7 +246,6 @@ int totalmults = 0;
 int totalcountries = 0;
 int totalzones = 0;
 int secs = 0;
-int countrynr;
 int total = 0; 		/**< total number of qso points */
 int qso_points;
 int qsos_per_band[NBANDS];

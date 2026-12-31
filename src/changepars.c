@@ -410,7 +410,7 @@ void changepars(void) {
 	}
 	case 26: {		/* PROPAGATION */
 	    prefix_data *pfx = getctyinfo(current_qso.call);
-	    muf(pfx->lat, pfx->lon);
+	    muf(pfx->lat, pfx->lon, pfx->dxcc_ctynr);
 	    clear_display();
 	    break;
 	}

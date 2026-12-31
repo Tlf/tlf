@@ -179,7 +179,7 @@ char *get_continent(const char *call) {
 }
 
 /* lookup dxcc cty number from callsign */
-int getctynr(char *call) {
+int getctynr(const char *call) {
     int w;
 
     w = getpfxindex(call, NULL);
@@ -191,9 +191,8 @@ int getctynr(char *call) {
 }
 
 
-/* lookup various dxcc cty data from callsign
- *
- * side effect: set up various global variables
+/* look up the DXCC country data for a callsign and update the WPX prefix
+ * when the current contest requires it
  */
 static int getctydata_internal(char *call, bool get_country) {
     char *normalized_call = NULL;
@@ -206,11 +205,9 @@ static int getctydata_internal(char *call, bool get_country) {
 
     free(normalized_call);
 
-    // fill global variables
     prefix_data *pfx = prefix_by_index(w);
-    countrynr = pfx->dxcc_ctynr;
 
-    return get_country ? countrynr : w;
+    return get_country ? pfx->dxcc_ctynr : w;
 }
 
 int getctydata(char *call) {

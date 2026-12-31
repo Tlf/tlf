@@ -32,6 +32,7 @@
 #include "addpfx.h"
 #include "dxcc.h"
 #include "get_time.h"
+#include "getctydata.h"
 #include "globalvars.h"		// Includes glib.h and tlf.h
 #include "lancode.h"
 #include "qsonr_to_str.h"
@@ -212,6 +213,7 @@ void prepare_fixed_part(char *logline, struct qso_t *qso) {
  */
 void prepare_specific_part(char *logline, struct qso_t *qso) {
     char *tmp;
+    int ctynr = getctynr(qso->call);
 
     if (CONTEST_IS(CQWW) || wazmult || itumult) {
 	//-------------------------cqww----------------
@@ -281,8 +283,8 @@ void prepare_specific_part(char *logline, struct qso_t *qso) {
 	    new_cty = 0;
 	}
 
-    } else if (dx_arrlsections && (countrynr != w_cty)
-	       && (countrynr != ve_cty)) {
+    } else if (dx_arrlsections && (ctynr != w_cty)
+	       && (ctynr != ve_cty)) {
 
 	if (new_cty != 0) {
 	    strncat(logline, dxcc_by_index(new_cty) -> pfx, 9);
@@ -307,7 +309,7 @@ void prepare_specific_part(char *logline, struct qso_t *qso) {
 	}
 
     } else if (dx_arrlsections
-	       && ((countrynr == w_cty) || (countrynr == ve_cty))) {
+	       && ((ctynr == w_cty) || (ctynr == ve_cty))) {
 
 	if (new_mult >= 0) {
 	    strncat(logline, multis[new_mult].name, 9);

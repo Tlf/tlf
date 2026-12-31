@@ -27,7 +27,7 @@
 // OBJECT ../src/zone_nr.o
 
 /* dummies */
-int getctynr(char *checkcall) {
+int getctynr(const char *checkcall) {
     return 42;
 }
 
@@ -418,7 +418,7 @@ void test_serial_section_mult(void **state) {
 
 void test_dx_arrlsections(void **state) {
     dx_arrlsections = true;
-    countrynr = w_cty;
+    w_cty = 42;
     setup_multis("NE\nONE\n");
     set_this_qso("", "ONE");
     addmult(this_qso);

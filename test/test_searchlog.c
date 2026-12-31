@@ -89,7 +89,7 @@ dxcc_data *dxcc_by_index(unsigned int index) {
 }
 
 // getctydata.c
-int getctynr(char *checkcallptr) {
+int getctynr(const char *checkcallptr) {
     return 42;
 }
 

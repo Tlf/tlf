@@ -122,7 +122,7 @@ int addcall(struct qso_t *qso) {
     update_worked(station, qso);
 
 
-    // can we get the ctydata from countrynr?
+    // get country data for the QSO call
     cty = getctydata(qso->call);
 
 
@@ -133,14 +133,14 @@ int addcall(struct qso_t *qso) {
     add_ok = true;			/* look if certain calls are excluded */
 
     if (CONTEST_IS(ARRLDX_USA)
-	    && ((countrynr == w_cty) || (countrynr == ve_cty)))
+	    && ((cty == w_cty) || (cty == ve_cty)))
 	add_ok = false;
 
     if (country_mult && iscontest)
 	add_ok = true;
 
     if ((dx_arrlsections)
-	    && ((countrynr == w_cty) || (countrynr == ve_cty)))
+	    && ((cty == w_cty) || (cty == ve_cty)))
 	add_ok = false;
 
     if (CONTEST_IS(PACC_PA))
@@ -175,7 +175,7 @@ int addcall(struct qso_t *qso) {
 
     /* qso's per band  */
     if (!(CONTEST_IS(ARRLDX_USA)
-	    && ((countrynr == w_cty) || (countrynr == ve_cty))))
+	    && ((cty == w_cty) || (cty == ve_cty))))
 	qsos_per_band[qso->bandindex]++;
 
 

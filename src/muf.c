@@ -291,7 +291,7 @@ static void e_layer() {
 
 }
 
-void muf(double dest_lat, double dest_long) {
+void muf(double dest_lat, double dest_long, int dest_ctynr) {
     double sunrise;
     double sundown;
 
@@ -314,7 +314,7 @@ void muf(double dest_lat, double dest_long) {
     xr = dest_lat;
     yr = dest_long;
 
-    dx = dxcc_by_index(countrynr);
+    dx = dxcc_by_index(dest_ctynr);
     strncpy(country, dx->countryname, 25);
 
     time_t now = format_time(time_buf, sizeof(time_buf),
@@ -369,7 +369,7 @@ void muf(double dest_lat, double dest_long) {
 
     mvwprintw(win, 1, 0, "        SSN: %3.0f ", ssn_r);
 
-    if (countrynr != 0) {
+    if (dest_ctynr != 0) {
 	mvwaddstr(win, 1, 40, country);
 	mvwprintw(win, 3, 40, "Dist  : %5.0f km", l);
 	mvwprintw(win, 4, 40, "Azim  :   %3.0f degrees", u);
@@ -422,7 +422,7 @@ void muf(double dest_lat, double dest_long) {
     mvwaddstr(win, 21, 0, " 0 2 4 6 8 10  14  18  22 H (UTC)");
     mvwaddstr(win, 4, 30, "MHz");
 
-    if (countrynr != 0) {
+    if (dest_ctynr != 0) {
 	for (t = 1; t <= 24; t++) {
 	    ab = 0.0;
 	    k = 0.5;

@@ -112,7 +112,7 @@ int getctydata(char *checkcallptr) {
     return 0;
 }
 
-int getctynr(char *checkcall) {
+int getctynr(const char *checkcall) {
     return getctydata(checkcall);
 }
 
