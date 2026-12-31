@@ -35,6 +35,7 @@
 #include "tlf_curses.h"
 #include "utils.h"
 #include "bands.h"
+#include "getctydata.h"
 
 
 GPtrArray *mults_possible;
@@ -105,7 +106,6 @@ static int remember_generic_mult(struct qso_t *qso, bool check_only) {
 static int addmult_internal(struct qso_t *qso, bool check_only) {
     int mult_index = -1;
     int idx;
-    int ctynr = getctynr(qso->call);
     char *stripped_comment;
 
     stripped_comment = strdup(qso->comment);
@@ -144,12 +144,14 @@ static int addmult_internal(struct qso_t *qso, bool check_only) {
     }
 
     // ------------------------------- section ----------------------------
-    else if (dx_arrlsections && (ctynr == w_cty || ctynr == ve_cty)) {
-
-	idx = get_exact_mult_index(qso->mult1_value);
-	if (idx >= 0) {
-	    mult_index =
-		remember_multi(get_mult(idx), qso->bandindex, qso->mode, MULT_BAND, check_only);
+    else if (dx_arrlsections) {
+	int ctynr = getctynr(qso->call);
+	if (ctynr == w_cty || ctynr == ve_cty) {
+	    idx = get_exact_mult_index(qso->mult1_value);
+	    if (idx >= 0) {
+		mult_index =
+		    remember_multi(get_mult(idx), qso->bandindex, qso->mode, MULT_BAND, check_only);
+	    }
 	}
     }
 
