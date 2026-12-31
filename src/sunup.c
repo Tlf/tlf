@@ -31,7 +31,7 @@
  * \param sundown - local sundown in hours
  */
 
-void sunup(double DEST_Lat, double *sunrise, double *sundown) {
+void sunup(double dest_lat, double *sunrise, double *sundown) {
 
 
     double lat;
@@ -39,7 +39,7 @@ void sunup(double DEST_Lat, double *sunrise, double *sundown) {
     double total_days;
     double sunshine;
 
-    lat = DEST_Lat / RADIAN;
+    lat = dest_lat / RADIAN;
 
     time_t now = get_time();
     struct tm time_tm;

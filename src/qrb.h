@@ -23,7 +23,7 @@
 
 #include <stdbool.h>
 
-int get_qrb(double *range, double *bearing);
+int get_qrb(double dest_lat, double dest_long, double *range, double *bearing);
 
 bool get_qrb_for_locator(const char *locator, double *range, double *bearing);
 

@@ -380,9 +380,6 @@ const char *backgrnd_str =
 
 char logline_edit[5][LOGLINELEN + 1];
 
-double DEST_Lat = 51.;
-double DEST_Long = 1.;
-
 char hiscountry[40];
 
 int this_second;

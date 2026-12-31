@@ -762,7 +762,8 @@ int callinput(void) {
 	    case CTRL_P: {
 		int currentterm = miniterm;
 		miniterm = 0;
-		muf();
+		prefix_data *pfx = getctyinfo(current_qso.call);
+		muf(pfx->lat, pfx->lon);
 		miniterm = currentterm;
 		clear_display();
 

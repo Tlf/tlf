@@ -422,7 +422,7 @@ void rotate_to_qrb(bool long_path) {
     if (pfx->dxcc_ctynr == my.countrynr)
 	return; /* rotating to own country does not make much sense */
 
-    if (get_qrb(&range, &bearing) == RIG_OK) {
+    if (get_qrb(pfx->lat, pfx->lon, &range, &bearing) == RIG_OK) {
 	if (long_path) {
 	    bearing += 180.0;
 	    if (bearing >= 360.0)

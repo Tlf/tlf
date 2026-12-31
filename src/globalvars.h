@@ -261,6 +261,3 @@ extern bool trx_control;
 extern bool rot_control;
 extern bool nopacket;
 extern bool verbose;
-
-extern double DEST_Lat;
-extern double DEST_Long;

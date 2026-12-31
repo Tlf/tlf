@@ -21,6 +21,6 @@
 #ifndef SUNUP_H
 #define SUNUP_H
 
-void sunup(double DEST_Lat, double *sunrise, double *sundown);
+void sunup(double dest_lat, double *sunrise, double *sundown);
 
 #endif /* end of include guard: SUNUP_H */

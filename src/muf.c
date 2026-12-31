@@ -291,9 +291,7 @@ static void e_layer() {
 
 }
 
-void muf(void) {
-    extern double DEST_Lat;
-    extern double DEST_Long;
+void muf(double dest_lat, double dest_long) {
     double sunrise;
     double sundown;
 
@@ -313,8 +311,8 @@ void muf(void) {
 
     xt = my.Lat;
     yt = my.Long;
-    xr = DEST_Lat;
-    yr = DEST_Long;
+    xr = dest_lat;
+    yr = dest_long;
 
     dx = dxcc_by_index(countrynr);
     strncpy(country, dx->countryname, 25);

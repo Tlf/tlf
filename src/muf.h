@@ -23,6 +23,6 @@
 
 extern int month;
 
-void muf(void);
+void muf(double dest_lat, double dest_long);
 
 #endif /* end of include guard: MUF_H */

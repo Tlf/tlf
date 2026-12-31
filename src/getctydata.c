@@ -196,8 +196,6 @@ static int getctydata_internal(char *call, bool get_country) {
     countrynr = pfx->dxcc_ctynr;
     sprintf(cqzone, "%02d", pfx->cq);
     sprintf(ituzone, "%02d", pfx->itu);
-    DEST_Lat = pfx->lat;
-    DEST_Long = pfx->lon;
 
     g_strlcpy(continent, pfx->continent, 3);
 
