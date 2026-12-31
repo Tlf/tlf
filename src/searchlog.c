@@ -562,8 +562,9 @@ void displayWorkedZonesCountries(int z) {
 
     if (CONTEST_IS(PACC_PA)) {
 
-	getpx(current_qso.call);
-	pxnr = districtnumber(wpx_prefix);
+	char *prefix = get_wpx_prefix(current_qso.call);
+	pxnr = districtnumber(prefix);
+	g_free(prefix);
 
 	if ((ctynr == w_cty) ||
 		(ctynr == ve_cty) ||
@@ -597,8 +598,9 @@ void displayWorkedZonesCountries(int z) {
     }
 
     if ((pfxnummultinr >= 0 || country_mult) && iscontest) {
-	getpx(current_qso.call);
-	pxnr = districtnumber(wpx_prefix);
+	char *prefix = get_wpx_prefix(current_qso.call);
+	pxnr = districtnumber(prefix);
+	g_free(prefix);
 
 	pfxnumcntidx = -1;
 	int tbandidx = -1;
@@ -665,7 +667,9 @@ void searchlog() {
 	ctynr = getctynr(current_qso.call);
 	dx = dxcc_by_index(ctynr);
 	get_proposed_exchange();
-	displayCallInfo(dx, wpx_prefix);
+	char *prefix = get_wpx_prefix(current_qso.call);
+	displayCallInfo(dx, prefix);
+	g_free(prefix);
 	zone = zone_nr(proposed_exchange); //TODO is this correct?
 	displayWorkedZonesCountries(zone);
 

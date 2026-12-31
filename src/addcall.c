@@ -120,6 +120,7 @@ int addcall(struct qso_t *qso) {
 
     int station = lookup_or_add_worked(qso->call);
     update_worked(station, qso);
+    char *prefix = get_wpx_prefix(qso->call);
 
 
     // get country data for the QSO call
@@ -148,8 +149,7 @@ int addcall(struct qso_t *qso) {
 
     // if pfx number as multiplier
     if (pfxnummultinr > 0) {
-	getpx(qso->call);
-	pxnr = districtnumber(wpx_prefix);
+	pxnr = districtnumber(prefix);
 
 	pfxnumcntidx = lookup_country_in_pfxnummult_array(cty);
     }
@@ -170,7 +170,7 @@ int addcall(struct qso_t *qso) {
     new_pfx = false;
     if (!excl_add_veto || !pfxmultab) {
 	/* add prefix, remember if new */
-	new_pfx = (add_pfx(wpx_prefix, qso->bandindex) == 0);
+	new_pfx = (add_pfx(prefix, qso->bandindex) == 0);
     }
 
     /* qso's per band  */
@@ -206,6 +206,7 @@ int addcall(struct qso_t *qso) {
 
     new_mult = addmult(qso);           /* for wysiwyg */
 
+    g_free(prefix);
     return cty;
 }
 

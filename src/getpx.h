@@ -21,8 +21,7 @@
 #ifndef GETPX_H
 #define GETPX_H
 
-char *get_wpx_pfx(char *checkcall);
-void getpx(char *checkcall);
-int  districtnumber(char *prefix);
+char *get_wpx_prefix(const char *checkcall);
+int  districtnumber(const char *prefix);
 
 #endif /* GETPX_H */

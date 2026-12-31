@@ -8,10 +8,11 @@
 int letters_only(const char *call);
 
 #define check(call, pfx) \
-    do{ getpx(call); assert_string_equal(wpx_prefix, pfx); }while(0)
-
-
-extern char wpx_prefix[];
+    do { \
+	char *prefix = get_wpx_prefix(call); \
+	assert_string_equal(prefix, pfx); \
+	g_free(prefix); \
+    } while (0)
 
 void test_letters_only_yes(void **state) {
     assert_int_equal(letters_only("RAEM"), 1);

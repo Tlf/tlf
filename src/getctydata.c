@@ -29,7 +29,6 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include "dxcc.h"
-#include "getpx.h"
 #include "globalvars.h"		// Includes glib.h and tlf.h
 #include "setcontest.h"
 
@@ -191,19 +190,9 @@ int getctynr(const char *call) {
 }
 
 
-/* look up the DXCC country data for a callsign and update the WPX prefix
- * when the current contest requires it
- */
+/* look up the DXCC country data for a callsign */
 static int getctydata_internal(char *call, bool get_country) {
-    char *normalized_call = NULL;
-
-    int w = getpfxindex(call, &normalized_call);
-
-    if (CONTEST_IS(WPX) || pfxmult)
-	/* needed for wpx and other pfx contests */
-	getpx(normalized_call);
-
-    free(normalized_call);
+    int w = getpfxindex(call, NULL);
 
     prefix_data *pfx = prefix_by_index(w);
 

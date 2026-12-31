@@ -65,7 +65,6 @@ extern bool serial_grid4_mult;
 extern int sectn_mult;
 extern bool dx_arrlsections;
 extern int wysiwyg_mult;
-extern char wpx_prefix[];
 extern int zonescore[NBANDS];
 extern int countryscore[NBANDS];
 extern int qsonum;

@@ -59,9 +59,9 @@ int pacc_pa(void) {
 	    break;
     }
 
-    getpx(current_qso.call);
-
-    pxnr = districtnumber(wpx_prefix);
+    char *prefix = get_wpx_prefix(current_qso.call);
+    pxnr = districtnumber(prefix);
+    g_free(prefix);
 
     int ctynr = getctydata(current_qso.call);
 

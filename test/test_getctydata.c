@@ -6,6 +6,7 @@
 #include "../src/readctydata.h"
 #include "../src/globalvars.h"
 #include "../src/setcontest.h"
+#include "../src/getpx.h"
 
 #include "../src/getctydata.h"
 
@@ -232,31 +233,26 @@ void test_same_result(void **data) {
 }
 
 void test_no_wpx(void **state) {
-    int nr;
-    wpx_prefix[0] = '\0';
-    nr = getctydata("DJ/PA3LM");
-    assert_string_equal(wpx_prefix, "");
+    int nr = getctydata("DJ/PA3LM");
     assert_int_equal(getctydata("DL"), nr);
 }
 
 void test_is_wpx(void **state) {
-    int nr;
-
     setcontest("wpx");
-    wpx_prefix[0] = '\0';
-    nr = getctydata("DJ/PA3LM");
-    assert_string_equal(wpx_prefix, "DJ0");
+    int nr = getctydata("DJ/PA3LM");
     assert_int_equal(getctydata("DL"), nr);
+    char *prefix = get_wpx_prefix("DJ/PA3LM");
+    assert_string_equal(prefix, "DJ0");
+    g_free(prefix);
 }
 
 void test_pfxmult_set(void **state) {
-    int nr;
-
     pfxmult = true;
-    wpx_prefix[0] = '\0';
-    nr = getctydata("DJ/PA3LM");
-    assert_string_equal(wpx_prefix, "DJ0");
+    int nr = getctydata("DJ/PA3LM");
     assert_int_equal(getctydata("DL"), nr);
+    char *prefix = get_wpx_prefix("DJ/PA3LM");
+    assert_string_equal(prefix, "DJ0");
+    g_free(prefix);
 }
 
 void test_abnormal_call(void **state) {
