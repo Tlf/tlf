@@ -184,17 +184,16 @@ September 26, 1986.
 
 #define ARC_IN_KM 111.2         // same as in Hamlib's locator.c
 
-int month;
+static int month;
 
+static double yt;
+static double xt;
+static double yr;
+static double xr;
 
-double yt;
-double xt;
-double yr;
-double xr;
+static int t;
 
-int t;
-
-double xn, xs, ls, h, ff, x, yn_, k, lm, u, a;
+static double xn, xs, ls, h, ff, x, yn_, k, lm, u, a;
 
 
 static double power(double man, double ex) {
