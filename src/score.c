@@ -36,6 +36,7 @@
 #include "focm.h"
 #include "globalvars.h"
 #include "getctydata.h"
+#include "getpx.h"
 #include "qrb.h"
 #include "plugin.h"
 #include "setcontest.h"
@@ -67,15 +68,18 @@ bool country_found(char prefix[]) {
     } else
 	strcpy(tmpcall, current_qso.call);
 
-    countrynr = getctydata(tmpcall);
+    int countrynr = getctynr(tmpcall);
 
     return is_in_countrylist(countrynr);
 }
 
 bool exist_in_country_list() {
     char prefix[11];
+    const char *call = *current_qso.call == '\0' ? my.call : current_qso.call;
+    char *wpx_prefix = get_wpx_prefix(call);
 
-    strcpy(prefix, wpx_prefix);
+    g_strlcpy(prefix, wpx_prefix, sizeof(prefix));
+    g_free(wpx_prefix);
     int len = strlen(prefix);
 
     // make 3 iterations
@@ -369,7 +373,7 @@ int score2(char *line) {
 
 
 /* ----------------------------------------------------------------- */
-/* calculates continent from zone and sets 'continent' variable      */
+/* calculates continent from zone */
 char *calc_continent(int zone) {
     char *continent;
 

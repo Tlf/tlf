@@ -240,16 +240,11 @@ char band[NBANDS][4] =
 { "160", " 80", " 60", " 40", " 30", " 20", " 17", " 15", " 12", " 10", "???" };
 char proposed_exchange[80];
 char mode[20] = "Log     ";
-char cqzone[3] = "";
-char ituzone[3] = "";
-char continent[3] = "";
-char wpx_prefix[11] = "";
 int bandindex = 0;
 int totalmults = 0;
 int totalcountries = 0;
 int totalzones = 0;
 int secs = 0;
-int countrynr;
 int total = 0; 		/**< total number of qso points */
 int qso_points;
 int qsos_per_band[NBANDS];
@@ -380,9 +375,6 @@ const char *backgrnd_str =
 
 char logline_edit[5][LOGLINELEN + 1];
 
-double DEST_Lat = 51.;
-double DEST_Long = 1.;
-
 char hiscountry[40];
 
 int this_second;
@@ -390,7 +382,6 @@ int stop_backgrnd_process = 1;	/* dont start until we know what we are doing */
 
 bool wazmult = false;		/* to add the ability of WAZ zones to be multiplier */
 bool itumult = false;		/* to add the ability of ITU zones to be multiplier */
-char itustr[3];
 
 bool nopacket = false;		/* set if tlf is called with '-n' */
 

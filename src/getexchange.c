@@ -37,6 +37,7 @@
 #include "change_rst.h"
 #include "cleanup.h"
 #include "globalvars.h"
+#include "getctydata.h"
 #include "keyer.h"
 #include "keystroke_names.h"
 #include "lancode.h"
@@ -121,14 +122,21 @@ int getexchange(void) {
 
     if ((CONTEST_IS(CQWW) || wazmult || itumult)
 	    && (current_qso.comment[0] == '\0') && (strlen(current_qso.call) != 0)) {
-	if (itumult)
-	    strcpy(current_qso.comment, ituzone);
-	else
-	    strcpy(current_qso.comment, cqzone);
+	if (itumult) {
+	    char *itu_zone = get_ituzone(current_qso.call);
+	    strcpy(current_qso.comment, itu_zone);
+	    g_free(itu_zone);
+	} else {
+	    char *cq_zone = get_cqzone(current_qso.call);
+	    strcpy(current_qso.comment, cq_zone);
+	    g_free(cq_zone);
+	}
     }
     if ((exc_cont) && (current_qso.comment[0] == '\0')
 	    && (strlen(current_qso.call) != 0)) {
+	char *continent = get_continent(current_qso.call);
 	strcpy(current_qso.comment, continent);
+	g_free(continent);
     }
 
     if (CONTEST_IS(STEWPERRY)) {
@@ -373,7 +381,8 @@ int getexchange(void) {
 		align_serial_number();
 	    }
 
-	    if (CONTEST_IS(PACC_PA) && (countrynr != my.countrynr)) {
+	    int ctynr = getctynr(current_qso.call);
+	    if (CONTEST_IS(PACC_PA) && (ctynr != my.countrynr)) {
 		align_serial_number();
 	    }
 
@@ -399,8 +408,8 @@ int getexchange(void) {
 		}
 		refreshp();
 		break;
-	    } else if (CONTEST_IS(CQWW) && trxmode == DIGIMODE && ((countrynr == w_cty)
-		       || (countrynr == ve_cty))) {
+	    } else if (CONTEST_IS(CQWW) && trxmode == DIGIMODE && ((ctynr == w_cty)
+		       || (ctynr == ve_cty))) {
 		if (strlen(current_qso.comment) < 5) {
 		    mvaddstr(13, 54, "state/prov?");
 		    mvaddstr(12, 54, current_qso.comment);

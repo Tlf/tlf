@@ -63,7 +63,7 @@ static bool pfx_on_band_ismulti(spot *data) {
     int bandindex = data->bandindex;
     char *call = data->call;
 
-    char *prefix = get_wpx_pfx(call);
+    char *prefix = get_wpx_prefix(call);
     bool multi = pfx_is_new_on(prefix, bandindex);
     g_free(prefix);
     return multi;
@@ -71,7 +71,7 @@ static bool pfx_on_band_ismulti(spot *data) {
 
 
 static bool wpx_ismulti(spot *data) {
-    char *prefix = get_wpx_pfx(data->call);
+    char *prefix = get_wpx_prefix(data->call);
     bool multi = pfx_is_new(prefix);
     g_free(prefix);
     return multi;

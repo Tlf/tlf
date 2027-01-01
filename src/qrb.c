@@ -25,10 +25,7 @@
 
 /* Compute the Bearing and Range */
 
-int get_qrb(double *range, double *bearing) {
-
-    extern double DEST_Lat;
-    extern double DEST_Long;
+int get_qrb(double dest_lat, double dest_long, double *range, double *bearing) {
 
     if (*current_qso.call == '\0')
 	return -1;
@@ -37,7 +34,7 @@ int get_qrb(double *range, double *bearing) {
      *
      * be aware that dxcc counts east longitudes as negative numbers
      */
-    return qrb(-1.0 * my.Long, my.Lat, -1.0 * DEST_Long, DEST_Lat,
+    return qrb(-1.0 * my.Long, my.Lat, -1.0 * dest_long, dest_lat,
 	       range, bearing);
 }
 

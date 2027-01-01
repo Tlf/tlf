@@ -993,7 +993,7 @@ static int cfg_pfx_num_multis(const cfg_arg_t arg) {
 	    } else {
 		sprintf(parsepfx, "%s0AA", tk_ptr);
 	    }
-	    pfxnummulti[counter].countrynr = getctydata(parsepfx);
+	    pfxnummulti[counter].countrynr = getctynr(parsepfx);
 	    for (pfxnum = 0; pfxnum < 10; pfxnum++) {
 		pfxnummulti[counter].qsos[pfxnum] = 0;
 	    }

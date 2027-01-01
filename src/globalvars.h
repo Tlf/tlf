@@ -65,11 +65,9 @@ extern bool serial_grid4_mult;
 extern int sectn_mult;
 extern bool dx_arrlsections;
 extern int wysiwyg_mult;
-extern char wpx_prefix[];
 extern int zonescore[NBANDS];
 extern int countryscore[NBANDS];
 extern int qsonum;
-extern int countrynr;
 extern int w_cty;
 extern int ve_cty;
 extern bool pfxmult;
@@ -91,9 +89,6 @@ extern bool rig_mode_sync;
 
 extern struct tm *time_ptr;
 
-extern char cqzone[];
-extern char ituzone[];
-extern char continent[];
 extern bool itumult;
 
 extern int new_mult;
@@ -261,6 +256,3 @@ extern bool trx_control;
 extern bool rot_control;
 extern bool nopacket;
 extern bool verbose;
-
-extern double DEST_Lat;
-extern double DEST_Long;

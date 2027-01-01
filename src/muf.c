@@ -184,17 +184,16 @@ September 26, 1986.
 
 #define ARC_IN_KM 111.2         // same as in Hamlib's locator.c
 
-int month;
+static int month;
 
+static double yt;
+static double xt;
+static double yr;
+static double xr;
 
-double yt;
-double xt;
-double yr;
-double xr;
+static int t;
 
-int t;
-
-double xn, xs, ls, h, ff, x, yn_, k, lm, u, a;
+static double xn, xs, ls, h, ff, x, yn_, k, lm, u, a;
 
 
 static double power(double man, double ex) {
@@ -291,9 +290,7 @@ static void e_layer() {
 
 }
 
-void muf(void) {
-    extern double DEST_Lat;
-    extern double DEST_Long;
+void muf(double dest_lat, double dest_long, int dest_ctynr) {
     double sunrise;
     double sundown;
 
@@ -313,10 +310,10 @@ void muf(void) {
 
     xt = my.Lat;
     yt = my.Long;
-    xr = DEST_Lat;
-    yr = DEST_Long;
+    xr = dest_lat;
+    yr = dest_long;
 
-    dx = dxcc_by_index(countrynr);
+    dx = dxcc_by_index(dest_ctynr);
     strncpy(country, dx->countryname, 25);
 
     time_t now = format_time(time_buf, sizeof(time_buf),
@@ -371,7 +368,7 @@ void muf(void) {
 
     mvwprintw(win, 1, 0, "        SSN: %3.0f ", ssn_r);
 
-    if (countrynr != 0) {
+    if (dest_ctynr != 0) {
 	mvwaddstr(win, 1, 40, country);
 	mvwprintw(win, 3, 40, "Dist  : %5.0f km", l);
 	mvwprintw(win, 4, 40, "Azim  :   %3.0f degrees", u);
@@ -424,7 +421,7 @@ void muf(void) {
     mvwaddstr(win, 21, 0, " 0 2 4 6 8 10  14  18  22 H (UTC)");
     mvwaddstr(win, 4, 30, "MHz");
 
-    if (countrynr != 0) {
+    if (dest_ctynr != 0) {
 	for (t = 1; t <= 24; t++) {
 	    ab = 0.0;
 	    k = 0.5;

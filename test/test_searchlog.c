@@ -30,6 +30,14 @@
 // OBJECT ../src/score.o
 // OBJECT ../src/utils.o
 
+// from getctydata.c
+char *get_ituzone(const char *call) {
+    return g_strdup("42");
+}
+char *get_cqzone(const char *call) {
+    return g_strdup("07");
+}
+
 void checkexchange(struct qso_t *qso, bool interactive) {}
 
 char section[8] = "";       // defined in getexchange.c
@@ -81,7 +89,7 @@ dxcc_data *dxcc_by_index(unsigned int index) {
 }
 
 // getctydata.c
-int getctynr(char *checkcallptr) {
+int getctynr(const char *checkcallptr) {
     return 42;
 }
 
@@ -89,7 +97,7 @@ int getctydata(char *checkcallptr) {
     return 0;
 }
 
-prefix_data *getctyinfo(char *call) {
+prefix_data *getctyinfo(const char *call) {
     return NULL;
 }
 

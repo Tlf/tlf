@@ -17,7 +17,7 @@
 // OBJECT ../src/utils.o
 
 /* dummys */
-int getctynr(char *checkcall) {
+int getctynr(const char *checkcall) {
     return 42;
 }
 
@@ -25,7 +25,7 @@ int getctydata(char *checkcall) {
     return 0;
 }
 
-prefix_data *getctyinfo(char * call) {
+prefix_data *getctyinfo(const char *call) {
     return NULL;
 }
 

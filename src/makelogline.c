@@ -32,6 +32,8 @@
 #include "addpfx.h"
 #include "dxcc.h"
 #include "get_time.h"
+#include "getctydata.h"
+#include "getpx.h"
 #include "globalvars.h"		// Includes glib.h and tlf.h
 #include "lancode.h"
 #include "qsonr_to_str.h"
@@ -212,6 +214,7 @@ void prepare_fixed_part(char *logline, struct qso_t *qso) {
  */
 void prepare_specific_part(char *logline, struct qso_t *qso) {
     char *tmp;
+    int ctynr = getctynr(qso->call);
 
     if (CONTEST_IS(CQWW) || wazmult || itumult) {
 	//-------------------------cqww----------------
@@ -238,13 +241,14 @@ void prepare_specific_part(char *logline, struct qso_t *qso) {
 	return;         // not a contest, we are done
     }
 
+    char *prefix = get_wpx_prefix(qso->call);
     logline[68] = '\0'; /* cut back to make room for mults */
 
     if (CONTEST_IS(WPX) || pfxmult || pfxmultab) {	/* wpx */
 	// include new pfx in log line
 	if (new_pfx) {  //FIXME global
 	    /** \todo FIXME: prefix can be longer than 5 char, e.g. LY1000 */
-	    strncat(logline, wpx_prefix, 5);    //FIXME global
+	    strncat(logline, prefix, 5);
 	}
 
 	FILL_TO(73);
@@ -281,8 +285,8 @@ void prepare_specific_part(char *logline, struct qso_t *qso) {
 	    new_cty = 0;
 	}
 
-    } else if (dx_arrlsections && (countrynr != w_cty)
-	       && (countrynr != ve_cty)) {
+    } else if (dx_arrlsections && (ctynr != w_cty)
+	       && (ctynr != ve_cty)) {
 
 	if (new_cty != 0) {
 	    strncat(logline, dxcc_by_index(new_cty) -> pfx, 9);
@@ -307,7 +311,7 @@ void prepare_specific_part(char *logline, struct qso_t *qso) {
 	}
 
     } else if (dx_arrlsections
-	       && ((countrynr == w_cty) || (countrynr == ve_cty))) {
+	       && ((ctynr == w_cty) || (ctynr == ve_cty))) {
 
 	if (new_mult >= 0) {
 	    strncat(logline, multis[new_mult].name, 9);
@@ -323,7 +327,7 @@ void prepare_specific_part(char *logline, struct qso_t *qso) {
 	    new_cty = 0;
 
 	} else if (addcallarea == 1) {
-	    strncat(logline, wpx_prefix, 3);
+	    strncat(logline, prefix, 3);
 
 	    addcallarea = 0;
 	}
@@ -339,4 +343,5 @@ void prepare_specific_part(char *logline, struct qso_t *qso) {
     }
 
     FILL_TO(77);
+    g_free(prefix);
 }

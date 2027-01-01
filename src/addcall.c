@@ -120,10 +120,11 @@ int addcall(struct qso_t *qso) {
 
     int station = lookup_or_add_worked(qso->call);
     update_worked(station, qso);
+    char *prefix = get_wpx_prefix(qso->call);
 
 
-    // can we get the ctydata from countrynr?
-    cty = getctydata(qso->call);
+    // get country for the QSO call
+    cty = getctynr(qso->call);
 
 
     if (CONTEST_IS(CQWW) || wazmult || itumult) {
@@ -133,14 +134,14 @@ int addcall(struct qso_t *qso) {
     add_ok = true;			/* look if certain calls are excluded */
 
     if (CONTEST_IS(ARRLDX_USA)
-	    && ((countrynr == w_cty) || (countrynr == ve_cty)))
+	    && ((cty == w_cty) || (cty == ve_cty)))
 	add_ok = false;
 
     if (country_mult && iscontest)
 	add_ok = true;
 
     if ((dx_arrlsections)
-	    && ((countrynr == w_cty) || (countrynr == ve_cty)))
+	    && ((cty == w_cty) || (cty == ve_cty)))
 	add_ok = false;
 
     if (CONTEST_IS(PACC_PA))
@@ -148,8 +149,7 @@ int addcall(struct qso_t *qso) {
 
     // if pfx number as multiplier
     if (pfxnummultinr > 0) {
-	getpx(qso->call);
-	pxnr = districtnumber(wpx_prefix);
+	pxnr = districtnumber(prefix);
 
 	pfxnumcntidx = lookup_country_in_pfxnummult_array(cty);
     }
@@ -170,12 +170,12 @@ int addcall(struct qso_t *qso) {
     new_pfx = false;
     if (!excl_add_veto || !pfxmultab) {
 	/* add prefix, remember if new */
-	new_pfx = (add_pfx(wpx_prefix, qso->bandindex) == 0);
+	new_pfx = (add_pfx(prefix, qso->bandindex) == 0);
     }
 
     /* qso's per band  */
     if (!(CONTEST_IS(ARRLDX_USA)
-	    && ((countrynr == w_cty) || (countrynr == ve_cty))))
+	    && ((cty == w_cty) || (cty == ve_cty))))
 	qsos_per_band[qso->bandindex]++;
 
 
@@ -206,6 +206,7 @@ int addcall(struct qso_t *qso) {
 
     new_mult = addmult(qso);           /* for wysiwyg */
 
+    g_free(prefix);
     return cty;
 }
 

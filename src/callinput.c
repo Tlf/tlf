@@ -322,11 +322,17 @@ int callinput(void) {
 
 		    if (strlen(current_qso.call) > 2) {
 			if ((CONTEST_IS(CQWW) || wazmult)
-				&& current_qso.comment[0] == '\0')
-			    strcpy(current_qso.comment, cqzone);
+				&& current_qso.comment[0] == '\0') {
+			    char *cq_zone = get_cqzone(current_qso.call);
+			    strcpy(current_qso.comment, cq_zone);
+			    g_free(cq_zone);
+			}
 
-			if (itumult && current_qso.comment[0] == '\0')
-			    strcpy(current_qso.comment, ituzone);
+			if (itumult && current_qso.comment[0] == '\0') {
+			    char *itu_zone = get_ituzone(current_qso.call);
+			    strcpy(current_qso.comment, itu_zone);
+			    g_free(itu_zone);
+			}
 
 			if (current_qso.comment[0] == '\0') {
 			    x = -1;
@@ -762,7 +768,8 @@ int callinput(void) {
 	    case CTRL_P: {
 		int currentterm = miniterm;
 		miniterm = 0;
-		muf();
+		prefix_data *pfx = getctyinfo(current_qso.call);
+		muf(pfx->lat, pfx->lon, pfx->dxcc_ctynr);
 		miniterm = currentterm;
 		clear_display();
 

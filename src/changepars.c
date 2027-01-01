@@ -42,6 +42,7 @@
 #include "editlog.h"
 #include "err_utils.h"
 #include "fldigixmlrpc.h"
+#include "getctydata.h"
 #include "gettxinfo.h"
 #include "ignore_unused.h"
 #include "keystroke_names.h"
@@ -408,7 +409,8 @@ void changepars(void) {
 	    break;
 	}
 	case 26: {		/* PROPAGATION */
-	    muf();
+	    prefix_data *pfx = getctyinfo(current_qso.call);
+	    muf(pfx->lat, pfx->lon, pfx->dxcc_ctynr);
 	    clear_display();
 	    break;
 	}

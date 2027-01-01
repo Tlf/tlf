@@ -6,6 +6,7 @@
 #include "../src/readctydata.h"
 #include "../src/globalvars.h"
 #include "../src/setcontest.h"
+#include "../src/getpx.h"
 
 #include "../src/getctydata.h"
 
@@ -23,7 +24,7 @@
 
 /* export internal function */
 int location_unknown(char *call);
-int getpfxindex(char *checkcallptr, char **normalized_call);
+int getpfxindex(const char *checkcallptr, char **normalized_call);
 int find_full_match(const char *call);
 int find_best_match(const char *call);
 void checkexchange(struct qso_t *qso, bool interactive) {}
@@ -165,13 +166,11 @@ void test_suffix_empty(void **state) {
     assert_int_equal(getpfxindex(NULL, NULL), -1);
     assert_int_equal(getpfxindex("", NULL), -1);
     assert_int_equal(getctynr(""), 0);
-    assert_int_equal(getctydata(""), 0);
 }
 
 void test_location_unknown_used(void **state) {
     assert_int_equal(getpfxindex("LA3BB/AM", NULL), -1);
     assert_int_equal(getctynr("LA3BB/AM"), 0);
-    assert_int_equal(getctydata("LA3BB/AM"), 0);
 }
 
 /* getctynr */
@@ -182,12 +181,22 @@ void test_suffix_getctynr(void **state) {
     assert_int_equal(getctynr("LA3BB/P"), cty_la);
 }
 
-/* getctydata */
-void test_suffix_getctydata(void **state) {
-    int cty_la = getctydata("LA3BB");
-    assert_int_not_equal(cty_la, 0);
-    assert_int_equal(getctydata("LA3BB/QRP"), cty_la);
-    assert_int_equal(getctydata("LA3BB/P"), cty_la);
+void test_get_ituzone(void **state) {
+    char *itu_zone = get_ituzone("LA3BB");
+    assert_string_equal(itu_zone, "18");
+    g_free(itu_zone);
+}
+
+void test_get_cqzone(void **state) {
+    char *cq_zone = get_cqzone("LA3BB");
+    assert_string_equal(cq_zone, "14");
+    g_free(cq_zone);
+}
+
+void test_get_continent(void **state) {
+    char *continent = get_continent("LA3BB");
+    assert_string_equal(continent, "EU");
+    g_free(continent);
 }
 
 void test_someidea(void **data) {
@@ -200,51 +209,24 @@ void test_someidea(void **data) {
     assert_int_not_equal(getpfxindex("DJ/PA3LM", NULL), -1);
 }
 
-#define check(x) (assert_int_equal(getctynr(x), getctydata(x)))
-
-void test_same_result(void **data) {
-    check("DJ0LN/A");
-    check("PA/DJ0LN/P");
-    check("DJ0LN/P");
-    check("DJ0LN/PA/P");
-    check("K32A/4");
-    check("R3A/PA");
-    check("DJ/PA3LM");
-    check("9A70DP/KA");
-}
-
 void test_no_wpx(void **state) {
-    int nr;
-    wpx_prefix[0] = '\0';
-    nr = getctydata("DJ/PA3LM");
-    assert_string_equal(wpx_prefix, "");
-    assert_int_equal(getctydata("DL"), nr);
+    int nr = getctynr("DJ/PA3LM");
+    assert_int_equal(getctynr("DL"), nr);
 }
 
 void test_is_wpx(void **state) {
-    int nr;
-
     setcontest("wpx");
-    wpx_prefix[0] = '\0';
-    nr = getctydata("DJ/PA3LM");
-    assert_string_equal(wpx_prefix, "DJ0");
-    assert_int_equal(getctydata("DL"), nr);
-}
-
-void test_pfxmult_set(void **state) {
-    int nr;
-
-    pfxmult = true;
-    wpx_prefix[0] = '\0';
-    nr = getctydata("DJ/PA3LM");
-    assert_string_equal(wpx_prefix, "DJ0");
-    assert_int_equal(getctydata("DL"), nr);
+    int nr = getctynr("DJ/PA3LM");
+    assert_int_equal(getctynr("DL"), nr);
+    char *prefix = get_wpx_prefix("DJ/PA3LM");
+    assert_string_equal(prefix, "DJ0");
+    g_free(prefix);
 }
 
 void test_abnormal_call(void **state) {
     int nr;
-    nr = getctydata("ET3AA/YOTA");
-    assert_int_equal(getctydata("ET"), nr);
+    nr = getctynr("ET3AA/YOTA");
+    assert_int_equal(getctynr("ET"), nr);
 }
 
 

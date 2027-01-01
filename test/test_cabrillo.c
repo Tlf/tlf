@@ -64,11 +64,11 @@ int modify_attr(int attr) { // FIXME: remove once info() moved to UI code
     return 0;
 }
 
-int getctynr(char *call) {
+int getctynr(const char *call) {
     return 42;
 }
 
-prefix_data *getctyinfo(char *call) {
+prefix_data *getctyinfo(const char *call) {
     return NULL;
 }
 

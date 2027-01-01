@@ -15,7 +15,7 @@
 
 int LINES = 25; /* test for 25 lines */
 
-int getctynr(char *checkcall) {
+int getctynr(const char *checkcall) {
     return 0;
 }
 void clear_line(int row) {

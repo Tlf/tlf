@@ -88,10 +88,8 @@ int teardown_default(void **state) {
     return 0;
 }
 
-void check_score_to_continent(int i, char * cont) {
-    strcpy(continent, "abc");
-    assert_string_equal(calc_continent(i), cont);
-    assert_string_equal(continent, "abc"); /* do not touch 'continent' */
+void check_score_to_continent(int i, const char *expected) {
+    assert_string_equal(calc_continent(i), expected);
 }
 
 void test_calc_continent(void **state) {
@@ -247,15 +245,6 @@ void test_not_in_countrylist(void **state) {
     init_countrylist();
     assert_int_equal(is_in_countrylist(getctynr("CE")), false);
 }
-
-void test_in_countrylist_keeps_countrynr(void **state) {
-    init_countrylist();
-    countrynr = 42;
-    assert_int_equal(is_in_countrylist(getctynr("DL")), true);
-    assert_int_equal(is_in_countrylist(getctynr("CE")), false);
-    assert_int_equal(countrynr, 42);
-}
-
 
 void test_country_found(void **state) {
     /* nothing to find in empty list */

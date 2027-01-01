@@ -37,7 +37,6 @@
 #include "addmult.h"
 #include "cabrillo_utils.h"
 #include "getexchange.h"
-#include "getctydata.h"
 #include "globalvars.h"		// Includes glib.h and tlf.h
 #include "ignore_unused.h"
 #include "log_utils.h"
@@ -158,8 +157,6 @@ int readcalls(const char *logfile, bool interactive) {
 		continue;		/* skip further processing for note entry */
 	    }
 
-	    /* get the country number, not known at this point */
-	    countrynr = getctydata(qso->call);
 	    checkexchange(qso, false);
 	    if (qso->normalized_comment != NULL && strlen(qso->normalized_comment) > 0) {
 		strcpy(qso->comment, qso->normalized_comment);

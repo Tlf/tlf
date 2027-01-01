@@ -24,12 +24,10 @@
 
 
 #include <ctype.h>
-#include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 #include <stdbool.h>
 #include "dxcc.h"
-#include "getpx.h"
 #include "globalvars.h"		// Includes glib.h and tlf.h
 #include "setcontest.h"
 
@@ -67,7 +65,7 @@ void change_area(char *call, char area) {
  * e.g. DL1XYZ/PA gives PA/DL1XYZ
  * caller has to free the copy after use
  */
-int getpfxindex(char *checkcallptr, char **normalized_call) {
+int getpfxindex(const char *checkcallptr, char **normalized_call) {
     char checkcall[17] = "";
     char strippedcall[17] = "";
 
@@ -158,13 +156,28 @@ int getpfxindex(char *checkcallptr, char **normalized_call) {
 }
 
 /* lookup dxcc country and prefix information from callsign */
-prefix_data *getctyinfo(char *call) {
+prefix_data *getctyinfo(const char *call) {
     int w = getpfxindex(call, NULL);
     return prefix_by_index(w);
 }
 
+char *get_ituzone(const char *call) {
+    prefix_data *pfx = getctyinfo(call);
+    return g_strdup_printf("%02d", pfx->itu);
+}
+
+char *get_cqzone(const char *call) {
+    prefix_data *pfx = getctyinfo(call);
+    return g_strdup_printf("%02d", pfx->cq);
+}
+
+char *get_continent(const char *call) {
+    prefix_data *pfx = getctyinfo(call);
+    return g_strdup(pfx->continent);
+}
+
 /* lookup dxcc cty number from callsign */
-int getctynr(char *call) {
+int getctynr(const char *call) {
     int w;
 
     w = getpfxindex(call, NULL);
@@ -175,39 +188,6 @@ int getctynr(char *call) {
 	return 0;	/* no country found */
 }
 
-
-/* lookup various dxcc cty data from callsign
- *
- * side effect: set up various global variables
- */
-static int getctydata_internal(char *call, bool get_country) {
-    char *normalized_call = NULL;
-
-    int w = getpfxindex(call, &normalized_call);
-
-    if (CONTEST_IS(WPX) || pfxmult)
-	/* needed for wpx and other pfx contests */
-	getpx(normalized_call);
-
-    free(normalized_call);
-
-    // fill global variables
-    prefix_data *pfx = prefix_by_index(w);
-    countrynr = pfx->dxcc_ctynr;
-    sprintf(cqzone, "%02d", pfx->cq);
-    sprintf(ituzone, "%02d", pfx->itu);
-    DEST_Lat = pfx->lat;
-    DEST_Long = pfx->lon;
-
-    g_strlcpy(continent, pfx->continent, 3);
-
-    return get_country ? countrynr : w;
-}
-
-int getctydata(char *call) {
-    return getctydata_internal(call, true);
-}
-
-int getctydata_pfx(char *call) {
-    return getctydata_internal(call, false);
+int getctydata_pfx(const char *call) {
+    return getpfxindex(call, NULL);
 }
