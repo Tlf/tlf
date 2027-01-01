@@ -28,7 +28,7 @@ char *get_ituzone(const char *call);
 char *get_cqzone(const char *call);
 char *get_continent(const char *call);
 int getctynr(const char *call);
-int getctydata_pfx(char *call);
+int getctydata_pfx(const char *call);
 
 
 #endif /* end of include guard: GETCTYDATA_H */

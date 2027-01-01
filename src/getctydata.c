@@ -188,16 +188,6 @@ int getctynr(const char *call) {
 	return 0;	/* no country found */
 }
 
-
-/* look up the DXCC country data for a callsign */
-static int getctydata_internal(char *call, bool get_country) {
-    int w = getpfxindex(call, NULL);
-
-    prefix_data *pfx = prefix_by_index(w);
-
-    return get_country ? pfx->dxcc_ctynr : w;
-}
-
-int getctydata_pfx(char *call) {
-    return getctydata_internal(call, false);
+int getctydata_pfx(const char *call) {
+    return getpfxindex(call, NULL);
 }
