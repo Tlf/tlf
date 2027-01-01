@@ -63,7 +63,7 @@ int pacc_pa(void) {
     pxnr = districtnumber(prefix);
     g_free(prefix);
 
-    int ctynr = getctydata(current_qso.call);
+    int ctynr = getctynr(current_qso.call);
 
     if (ctynr == w_cty) {
 

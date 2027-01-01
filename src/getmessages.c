@@ -32,7 +32,7 @@
 void getstationinfo() {
     dxcc_data *mydx;
 
-    my.countrynr = getctydata(my.call);        /* whoami? */
+    my.countrynr = getctynr(my.call);        /* whoami? */
 
     mydx = dxcc_by_index(my.countrynr);
 

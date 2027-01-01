@@ -30,7 +30,7 @@
 #include "tlf.h"
 #include "write_keyer.h"
 
-/* CW Simulator
+/* CQ CW Simulator
  * works only in RUN mode for CQWW contest
  */
 
@@ -120,7 +120,6 @@ void cqww_simulator(void) {
 	set_simulator_tone();
 
 	strcpy(callcpy, CALLMASTERARRAY(callnumber));
-	getctydata(callcpy);
 
 	char *cq_zone = get_cqzone(callcpy);
 	if (get_time() % 2 == 0) {  // use short numbers randomly
@@ -147,7 +146,6 @@ void cqww_simulator(void) {
 	}
 
 	strcpy(callcpy, CALLMASTERARRAY(callnumber));
-	getctydata(callcpy);
 
 	char *str = g_strdup_printf("%s%s%s",
 				    &"---"[3 - slow],

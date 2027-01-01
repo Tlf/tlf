@@ -237,7 +237,7 @@ static GTree *build_country_list(struct ie_list *main_ie_list) {
 			   NULL);
 
     while (list_head) {
-	j = getctydata(list_head->call);
+	j = getctynr(list_head->call);
 	g_tree_insert(tree, g_strdup(dxcc_by_index(j)->pfx),
 		      GINT_TO_POINTER(countries[j]));
 

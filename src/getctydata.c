@@ -198,10 +198,6 @@ static int getctydata_internal(char *call, bool get_country) {
     return get_country ? pfx->dxcc_ctynr : w;
 }
 
-int getctydata(char *call) {
-    return getctydata_internal(call, true);
-}
-
 int getctydata_pfx(char *call) {
     return getctydata_internal(call, false);
 }

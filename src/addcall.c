@@ -123,8 +123,8 @@ int addcall(struct qso_t *qso) {
     char *prefix = get_wpx_prefix(qso->call);
 
 
-    // get country data for the QSO call
-    cty = getctydata(qso->call);
+    // get country for the QSO call
+    cty = getctynr(qso->call);
 
 
     if (CONTEST_IS(CQWW) || wazmult || itumult) {
